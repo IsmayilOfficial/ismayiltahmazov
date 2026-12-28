@@ -790,12 +790,28 @@
 
   if (skillsGrid && skillCards.length && !prefersReducedMotion && 'IntersectionObserver' in window) {
     skillsGrid.classList.add('js-scroll-animate');
+    const markSettled = (card) => {
+      if (card.classList.contains('is-settled')) return;
+      const onEnd = (event) => {
+        if (event.target === card && event.propertyName === 'opacity') {
+          card.classList.add('is-settled');
+          card.removeEventListener('transitionend', onEnd);
+        }
+      };
+      card.addEventListener('transitionend', onEnd);
+      window.setTimeout(() => {
+        card.classList.add('is-settled');
+        card.removeEventListener('transitionend', onEnd);
+      }, 900);
+    };
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             requestAnimationFrame(() => {
               entry.target.classList.add('is-visible');
+              markSettled(entry.target);
             });
             observer.unobserve(entry.target);
           }

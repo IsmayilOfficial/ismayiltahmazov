@@ -15,6 +15,8 @@
   --fg-muted: #57606a;
   --accent: #0969da;
   --hover-surface: #f3f4f6;
+  --skill-hover-bg: #ffffff;
+  --skill-hover-shadow: 0 10px 24px -6px rgba(31, 35, 40, 0.14);
   --track-bg: #e1e6ec;
   --streak-active-bg: #f0fdf4;
   --streak-active-border: #1f883d;
@@ -46,6 +48,8 @@
   --fg-muted: #9ba4ae;
   --accent: #4493f8;
   --hover-surface: #21262d;
+  --skill-hover-bg: #1c222b;
+  --skill-hover-shadow: 0 12px 28px -6px rgba(1, 4, 9, 0.6);
   --track-bg: #21262d;
   --streak-active-bg: rgba(46, 160, 67, 0.12);
   --streak-active-border: #2ea043;
@@ -632,20 +636,100 @@ textarea:focus-visible,
 }
 
 .skill-card {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  --skill-accent: var(--accent);
   padding: 14px 16px;
   background: var(--canvas);
   border: 1px solid var(--border);
   border-radius: 6px;
-  transition: opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+  transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.2s ease,
     border-color 0.2s ease,
     box-shadow 0.2s ease;
-  will-change: opacity, transform;
+  will-change: transform;
 }
 
-.skill-card:hover {
-  border-color: var(--border-hover);
-  box-shadow: 0 2px 8px rgba(31, 35, 40, 0.08);
+.skill-card:has(.skill-icon--typescript) {
+  --skill-accent: #3178c6;
+}
+
+.skill-card:has(.skill-icon--react) {
+  --skill-accent: #087ea4;
+}
+
+[data-theme="dark"] .skill-card:has(.skill-icon--react) {
+  --skill-accent: #149eca;
+}
+
+.skill-card:has(.skill-icon--flutter) {
+  --skill-accent: #027dfd;
+}
+
+.skill-card:has(.skill-icon--swift) {
+  --skill-accent: #f05138;
+}
+
+.skill-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    120% 100% at 14% 0%,
+    color-mix(in srgb, var(--skill-accent) 11%, transparent),
+    transparent 68%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme="dark"] .skill-card::before {
+  background: radial-gradient(
+    120% 100% at 14% 0%,
+    color-mix(in srgb, var(--skill-accent) 16%, transparent),
+    transparent 68%
+  );
+}
+
+.skill-card:hover,
+.skill-card:focus-within,
+.skills-grid.js-scroll-animate .skill-card.is-visible:hover,
+.skills-grid.js-scroll-animate .skill-card.is-visible:focus-within {
+  z-index: 2;
+  transform: translateY(-2px) scale(1.022);
+  background: color-mix(in srgb, var(--skill-accent) 4.5%, var(--skill-hover-bg));
+  border-color: color-mix(in srgb, var(--skill-accent) 55%, var(--border-hover));
+  box-shadow: var(--skill-hover-shadow),
+    0 0 0 1px color-mix(in srgb, var(--skill-accent) 22%, transparent);
+  transition-delay: 0ms;
+}
+
+.skill-card:active,
+.skills-grid.js-scroll-animate .skill-card.is-visible:active {
+  transform: translateY(-1px) scale(1.008);
+  transition-duration: 0.08s;
+}
+
+.skill-card:hover::before,
+.skill-card:focus-within::before {
+  opacity: 1;
+}
+
+.skill-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.skills-grid.js-scroll-animate .skill-card:not(.is-settled) {
+  transition: opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .skills-grid.js-scroll-animate .skill-card {
@@ -658,15 +742,19 @@ textarea:focus-visible,
   transform: translateY(0) scale(1);
 }
 
-.skills-grid.js-scroll-animate .skill-card:nth-child(2) {
+.skills-grid.js-scroll-animate .skill-card.is-settled {
+  transition-delay: 0ms;
+}
+
+.skills-grid.js-scroll-animate .skill-card:nth-child(2):not(.is-settled) {
   transition-delay: 80ms;
 }
 
-.skills-grid.js-scroll-animate .skill-card:nth-child(3) {
+.skills-grid.js-scroll-animate .skill-card:nth-child(3):not(.is-settled) {
   transition-delay: 160ms;
 }
 
-.skills-grid.js-scroll-animate .skill-card:nth-child(4) {
+.skills-grid.js-scroll-animate .skill-card:nth-child(4):not(.is-settled) {
   transition-delay: 240ms;
 }
 
@@ -695,6 +783,12 @@ textarea:focus-visible,
   height: 24px;
   border-radius: 4px;
   flex-shrink: 0;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.skill-card:hover .skill-icon,
+.skill-card:focus-within .skill-icon {
+  transform: scale(1.08);
 }
 
 .skill-icon svg {
@@ -748,7 +842,12 @@ textarea:focus-visible,
 .skill-fill {
   height: 100%;
   border-radius: 999px;
-  transition: width 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: width 0.75s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease;
+}
+
+.skill-card:hover .skill-fill,
+.skill-card:focus-within .skill-fill {
+  filter: brightness(1.08);
 }
 
 .skills-grid.js-scroll-animate .skill-card:not(.is-visible) .skill-fill {
@@ -929,6 +1028,9 @@ textarea:focus-visible,
   }
 
   .skill-card,
+  .skill-card::before,
+  .skill-icon,
+  .skill-link-btn,
   .skill-fill {
     transition: none !important;
     transition-delay: 0ms !important;
@@ -937,6 +1039,18 @@ textarea:focus-visible,
   .skills-grid.js-scroll-animate .skill-card {
     opacity: 1;
     transform: none;
+  }
+
+  .skill-card:hover,
+  .skill-card:focus-within,
+  .skill-card:active,
+  .skills-grid.js-scroll-animate .skill-card.is-visible:hover,
+  .skills-grid.js-scroll-animate .skill-card.is-visible:focus-within,
+  .skill-card:hover .skill-icon,
+  .skill-card:focus-within .skill-icon,
+  .skill-card:hover .skill-link-btn,
+  .skill-card:focus-within .skill-link-btn {
+    transform: none !important;
   }
 }
 
@@ -1553,6 +1667,8 @@ textarea:focus-visible,
 }
 
 .skill-link-btn {
+  display: inline-flex;
+  align-items: center;
   padding: 0;
   background: transparent;
   border: 0;
@@ -1562,6 +1678,13 @@ textarea:focus-visible,
   color: var(--accent);
   cursor: pointer;
   text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.skill-card:hover .skill-link-btn,
+.skill-card:focus-within .skill-link-btn {
+  color: var(--skill-accent);
+  transform: translateX(2px);
 }
 
 .skill-link-btn:hover {
