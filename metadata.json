@@ -1,0 +1,8 @@
+{
+  "name": "Ewerson Castelo — GitHub Profile README",
+  "description": "Web view of the imported GitHub profile README repository IsmayilOfficial/ismayiltahmazov.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
