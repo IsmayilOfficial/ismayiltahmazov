@@ -57,5 +57,12 @@ I am a mobile developer with experience in the web application creation. I had c
 ![IsmayilOfficial's GitHub stats](https://github-readme-stats.vercel.app/api?username=IsmayilOfficial&show_icons=true&hide_border=true)
 ![GitHub Streak](https://streak-stats.demolab.com/?user=IsmayilOfficial&hide_border=true)
 
+## Recent GitHub Activity
+
+Live public commits, repository updates, and pull requests from [`@IsmayilOfficial`](https://github.com/IsmayilOfficial?tab=overview):
+
+- **Public Repositories & Commits Feed** — [`github.com/IsmayilOfficial.atom`](https://github.com/IsmayilOfficial.atom)
+- **Pull Requests** — [Authored PRs](https://github.com/pulls?q=author%3AIsmayilOfficial+is%3Apr)
+
 ---
 ⭐️ From [IsmayilOfficial](https://github.com/IsmayilOfficial)

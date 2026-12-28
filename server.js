@@ -17,6 +17,274 @@ const CACHE_TTL_MS = 15 * 60 * 1000;
 
 let statsCache = null;
 let statsCacheExpiresAt = 0;
+let activityCache = null;
+let activityCacheExpiresAt = 0;
+
+function decodeHtmlEntities(str) {
+  if (!str) return '';
+  return str
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&middot;/g, '·')
+    .replace(/&#(\d+);/g, (_m, code) => String.fromCharCode(Number(code)))
+    .replace(/&#x([0-9a-fA-F]+);/g, (_m, hex) => String.fromCharCode(parseInt(hex, 16)))
+    .replace(/&amp;/g, '&');
+}
+
+function stripTags(str) {
+  return decodeHtmlEntities(String(str || '').replace(/<[^>]+>/g, ' '))
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function parseAtomActivity(xml) {
+  const entryMatches = [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)];
+  const events = [];
+
+  for (const match of entryMatches) {
+    const raw = match[1];
+    const idRaw = (raw.match(/<id>([^<]+)<\/id>/) || [])[1] || '';
+    const rawKind = (idRaw.match(/tag:github\.com,\d+:([^/<]+)/) || [])[1] || 'event';
+    const publishedRaw =
+      (raw.match(/<published>([^<]+)<\/published>/) || [])[1] ||
+      (raw.match(/<updated>([^<]+)<\/updated>/) || [])[1] ||
+      '';
+    const href = (raw.match(/<link[^>]*href="([^"]+)"/) || [])[1] || '';
+    const titleText = stripTags((raw.match(/<title[^>]*>([\s\S]*?)<\/title>/) || [])[1] || '');
+    const contentEncoded = (raw.match(/<content[^>]*>([\s\S]*?)<\/content>/) || [])[1] || '';
+    const contentHtml = decodeHtmlEntities(contentEncoded);
+
+    const parsedDate = Date.parse(publishedRaw);
+    const publishedAt = Number.isNaN(parsedDate)
+      ? new Date().toISOString()
+      : new Date(parsedDate).toISOString();
+
+    const repoHrefMatch = contentHtml.match(/href="\/([^/"]+\/[^/"]+)"/);
+    const hrefRepoMatch = href.match(/https:\/\/github\.com\/([^/]+\/[^/]+)/);
+    const repo =
+      (hrefRepoMatch && hrefRepoMatch[1]) ||
+      (repoHrefMatch && repoHrefMatch[1]) ||
+      GITHUB_USERNAME;
+    const repoUrl = `https://github.com/${repo}`;
+
+    const branchMatch = contentHtml.match(/class="branch-name"[^>]*>([^<]+)</);
+    const branch = branchMatch ? stripTags(branchMatch[1]) : '';
+
+    const commits = [];
+    const commitRegex =
+      /href="([^"]*\/commit\/([0-9a-f]{7,40}))"[^>]*>([0-9a-f]{7,12})<\/a>[\s\S]*?<blockquote>([\s\S]*?)<\/blockquote>/gi;
+    for (const cMatch of contentHtml.matchAll(commitRegex)) {
+      const commitPath = cMatch[1];
+      const sha = cMatch[3];
+      const message = stripTags(cMatch[4]);
+      const commitUrl = commitPath.startsWith('http')
+        ? commitPath
+        : `https://github.com${commitPath}`;
+      if (message || sha) {
+        commits.push({ sha, url: commitUrl, message: message || 'Commit pushed' });
+      }
+    }
+
+    let kind = 'other';
+    let typeLabel = 'Activity';
+    let summary = titleText.replace(new RegExp(`^${GITHUB_USERNAME}\\s+`, 'i'), '') || 'GitHub activity';
+
+    if (rawKind === 'push') {
+      kind = 'push';
+      typeLabel = 'Push';
+      const countMatch = contentHtml.match(/(\d+)\s+commits?\s+to/i);
+      const commitCount = countMatch ? Number(countMatch[1]) : commits.length || 1;
+      const noun = commitCount === 1 ? 'commit' : 'commits';
+      summary = branch
+        ? `Pushed ${commitCount} ${noun} to ${branch}`
+        : `Pushed ${commitCount} ${noun}`;
+    } else if (rawKind === 'pull_request' || rawKind === 'pull_request_review') {
+      kind = 'pr';
+      typeLabel = rawKind === 'pull_request_review' ? 'PR Review' : 'Pull Request';
+      summary = titleText.replace(new RegExp(`^${GITHUB_USERNAME}\\s+`, 'i'), '') || 'Pull request activity';
+    } else if (
+      rawKind === 'visibility_repo' ||
+      rawKind === 'create' ||
+      rawKind === 'fork' ||
+      rawKind === 'release'
+    ) {
+      kind = 'repo';
+      typeLabel =
+        rawKind === 'visibility_repo'
+          ? 'Public Repo'
+          : rawKind === 'release'
+            ? 'Release'
+            : rawKind === 'fork'
+              ? 'Fork'
+              : 'Branch / Repo';
+      if (rawKind === 'visibility_repo') {
+        summary = 'Made repository public';
+      } else {
+        summary = titleText.replace(new RegExp(`^${GITHUB_USERNAME}\\s+`, 'i'), '') || typeLabel;
+      }
+    } else if (rawKind === 'issues' || rawKind === 'issue_comment') {
+      kind = 'pr';
+      typeLabel = 'Issue';
+    }
+
+    const descMatch = contentHtml.match(/class="[^"]*repo-description[^"]*"[^>]*>([\s\S]*?)<\/div>/i);
+    const repoDescription = descMatch ? stripTags(descMatch[1]) : '';
+
+    events.push({
+      id: idRaw || `${rawKind}_${publishedAt}_${repo}`,
+      kind,
+      typeLabel,
+      repo,
+      repoUrl,
+      branch,
+      url: href || repoUrl,
+      summary,
+      repoDescription,
+      commits: commits.slice(0, 3),
+      publishedAt,
+    });
+  }
+
+  events.sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
+  return events.slice(0, 24);
+}
+
+function normalizeRestEvents(items) {
+  if (!Array.isArray(items)) return [];
+  const events = [];
+
+  for (const ev of items) {
+    if (!ev || typeof ev !== 'object') continue;
+    const repo = ev.repo?.name || GITHUB_USERNAME;
+    const repoUrl = `https://github.com/${repo}`;
+    const publishedAt = ev.created_at || new Date().toISOString();
+    const payload = ev.payload || {};
+
+    let kind = 'other';
+    let typeLabel = ev.type || 'Activity';
+    let branch = '';
+    let url = repoUrl;
+    let summary = 'GitHub activity';
+    let commits = [];
+
+    if (ev.type === 'PushEvent') {
+      kind = 'push';
+      typeLabel = 'Push';
+      branch = typeof payload.ref === 'string' ? payload.ref.replace(/^refs\/heads\//, '') : '';
+      const rawCommits = Array.isArray(payload.commits) ? payload.commits : [];
+      const count = payload.size || rawCommits.length || 1;
+      summary = branch
+        ? `Pushed ${count} ${count === 1 ? 'commit' : 'commits'} to ${branch}`
+        : `Pushed ${count} ${count === 1 ? 'commit' : 'commits'}`;
+      commits = rawCommits.slice(0, 3).map((c) => ({
+        sha: String(c.sha || '').slice(0, 7),
+        url: `${repoUrl}/commit/${c.sha}`,
+        message: String(c.message || '').split('\n')[0],
+      }));
+      if (payload.head) {
+        url = `${repoUrl}/commit/${payload.head}`;
+      }
+    } else if (ev.type === 'PullRequestEvent' || ev.type === 'PullRequestReviewEvent') {
+      kind = 'pr';
+      typeLabel = ev.type === 'PullRequestReviewEvent' ? 'PR Review' : 'Pull Request';
+      const pr = payload.pull_request || {};
+      const action = payload.action || 'updated';
+      const prNum = pr.number ? `#${pr.number}` : '';
+      summary = `${action.charAt(0).toUpperCase() + action.slice(1)} pull request ${prNum}`.trim();
+      url = pr.html_url || repoUrl;
+      if (pr.title) {
+        commits = [{ sha: prNum || 'PR', url, message: pr.title }];
+      }
+    } else if (ev.type === 'CreateEvent' || ev.type === 'PublicEvent' || ev.type === 'ReleaseEvent') {
+      kind = 'repo';
+      typeLabel =
+        ev.type === 'PublicEvent'
+          ? 'Public Repo'
+          : ev.type === 'ReleaseEvent'
+            ? 'Release'
+            : 'Created';
+      summary =
+        ev.type === 'PublicEvent'
+          ? 'Made repository public'
+          : ev.type === 'ReleaseEvent'
+            ? `Published release ${payload.release?.tag_name || ''}`.trim()
+            : `Created ${payload.ref_type || 'repository'}${payload.ref ? ` ${payload.ref}` : ''}`;
+      url = payload.release?.html_url || repoUrl;
+    }
+
+    events.push({
+      id: String(ev.id || `${ev.type}_${publishedAt}`),
+      kind,
+      typeLabel,
+      repo,
+      repoUrl,
+      branch,
+      url,
+      summary,
+      repoDescription: '',
+      commits,
+      publishedAt,
+    });
+  }
+
+  events.sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
+  return events.slice(0, 24);
+}
+
+async function fetchGitHubActivity(forceRefresh = false) {
+  const now = Date.now();
+  if (!forceRefresh && activityCache && now < activityCacheExpiresAt) {
+    return activityCache;
+  }
+
+  const headers = {
+    'User-Agent': 'ismayiltahmazov-readme-viewer',
+  };
+
+  let events = [];
+  let source = 'github-atom';
+
+  try {
+    const atomRes = await fetch(`https://github.com/${GITHUB_USERNAME}.atom`, { headers });
+    if (atomRes.ok) {
+      const xml = await atomRes.text();
+      events = parseAtomActivity(xml);
+    }
+  } catch {
+    // Fall back to REST API below
+  }
+
+  if (!events.length) {
+    source = 'github-rest';
+    const restRes = await fetch(
+      `https://api.github.com/users/${GITHUB_USERNAME}/events/public?per_page=30`,
+      {
+        headers: {
+          ...headers,
+          Accept: 'application/vnd.github+json',
+        },
+      }
+    );
+    if (!restRes.ok) {
+      throw new Error(`GitHub activity request failed (${restRes.status})`);
+    }
+    const rawItems = await restRes.json();
+    events = normalizeRestEvents(rawItems);
+  }
+
+  const payload = {
+    username: GITHUB_USERNAME,
+    source,
+    events,
+    updatedAt: new Date().toISOString(),
+  };
+
+  activityCache = payload;
+  activityCacheExpiresAt = now + CACHE_TTL_MS;
+  return payload;
+}
 
 function computeStreaks(days) {
   let longestStreak = 0;
@@ -228,6 +496,20 @@ app.get('/api/github-stats', async (_req, res) => {
       return;
     }
     res.status(502).json({ error: err instanceof Error ? err.message : 'Unable to fetch GitHub stats' });
+  }
+});
+
+app.get('/api/github-activity', async (req, res) => {
+  const forceRefresh = req.query.refresh === '1';
+  try {
+    const activity = await fetchGitHubActivity(forceRefresh);
+    res.json(activity);
+  } catch (err) {
+    if (activityCache) {
+      res.json(activityCache);
+      return;
+    }
+    res.status(502).json({ error: err instanceof Error ? err.message : 'Unable to fetch GitHub activity' });
   }
 });
 
