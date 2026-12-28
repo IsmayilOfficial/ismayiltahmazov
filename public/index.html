@@ -2077,6 +2077,37 @@
           grid-template-columns: 1fr;
         }
       }
+
+      .markdown-body.js-scroll-reveal .scroll-reveal-item {
+        opacity: 0;
+        transform: translateY(18px);
+        transition:
+          opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+          border-color 0.15s ease,
+          background-color 0.15s ease,
+          box-shadow 0.2s ease;
+        transition-delay: var(--reveal-delay, 0ms), var(--reveal-delay, 0ms), 0ms, 0ms, 0ms;
+        will-change: opacity, transform;
+      }
+
+      .markdown-body.js-scroll-reveal .scroll-reveal-item.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .markdown-body.js-scroll-reveal .cert-badge-card.scroll-reveal-item.is-visible:hover {
+        transform: translateY(-1px);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .markdown-body.js-scroll-reveal .scroll-reveal-item {
+          opacity: 1;
+          transform: none;
+          transition: none !important;
+          transition-delay: 0ms !important;
+        }
+      }
     </style>
   </head>
   <body>
@@ -3883,6 +3914,55 @@
           );
 
           skillCards.forEach((card) => observer.observe(card));
+        }
+
+        if (previewPanel && !prefersReducedMotion && 'IntersectionObserver' in window) {
+          const revealTargets = [];
+          const registerReveal = (els, getDelay) => {
+            els.forEach((el, idx) => {
+              el.classList.add('scroll-reveal-item');
+              if (typeof getDelay === 'function') {
+                el.style.setProperty('--reveal-delay', `${getDelay(idx)}ms`);
+              }
+              revealTargets.push(el);
+            });
+          };
+
+          registerReveal(
+            previewPanel.querySelectorAll(':scope > section > h2, :scope > section > .section-header-row'),
+            () => 0
+          );
+          registerReveal(previewPanel.querySelectorAll('.projects-grid .project-card'), (i) => (i % 2) * 70);
+          registerReveal(previewPanel.querySelectorAll('#timeline-list .timeline-item'), (i) => (i % 2) * 65);
+          registerReveal(previewPanel.querySelectorAll('.testimonials-viewport'), () => 0);
+          registerReveal(previewPanel.querySelectorAll('#certs-grid .cert-badge-card'), (i) => (i % 2) * 70);
+          registerReveal(previewPanel.querySelectorAll('.github-grid .gh-card'), (i) => (i % 2) * 70);
+          registerReveal(previewPanel.querySelectorAll('.contrib-card'), () => 0);
+
+          if (revealTargets.length) {
+            previewPanel.classList.add('js-scroll-reveal');
+            const revealObserver = new IntersectionObserver(
+              (entries) => {
+                entries.forEach((entry) => {
+                  const isVisibleLayout = entry.boundingClientRect.height > 0;
+                  const alreadyScrolledPast =
+                    isVisibleLayout &&
+                    !previewPanel.classList.contains('hidden') &&
+                    entry.boundingClientRect.bottom < 0;
+
+                  if (entry.isIntersecting || alreadyScrolledPast) {
+                    requestAnimationFrame(() => {
+                      entry.target.classList.add('is-visible');
+                    });
+                    revealObserver.unobserve(entry.target);
+                  }
+                });
+              },
+              { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+            );
+
+            revealTargets.forEach((el) => revealObserver.observe(el));
+          }
         }
 
         const themeToggleBtn = document.getElementById('theme-toggle');
