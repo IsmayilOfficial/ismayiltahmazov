@@ -24,6 +24,34 @@ I am a mobile developer with experience in the web application creation. I had c
 | **KinoVault** | Web | TypeScript · JavaScript · CSS | [GitHub](https://github.com/IsmayilOfficial/KinoVault) |
 | **FMdataA** | Web | TypeScript · HTML · CSS | [GitHub](https://github.com/IsmayilOfficial/FMdataA) |
 
+## Experience & Education
+
+- **2023 – Present** · **Mobile App Developer (Flutter & Swift)** — Cross-platform Flutter/Dart apps and native Swift/SwiftUI iOS prototypes
+- **Ongoing** · **Freelance Web Developer & QA Engineer** — Full-stack TypeScript, React, Node.js apps & Playwright/SQL testing
+- **2021 – Present** · **IT Specialist, Efir-az MMC** — Windows infrastructure, LAN/WAN, Active Directory, GPO, and 1C support
+- **2019 – 2021** · **Specialized Full-Stack Web & Mobile Training** — UI/UX (Figma, Adobe XD, Photoshop), React, React Native, Node.js, Kotlin & Java
+
+## Colleague & Client Testimonials
+
+> “Ismayil combines sharp UI instincts with disciplined TypeScript and React code. He catches edge cases before release and communicates trade-offs clearly across design and engineering.” — *Product Lead, Web Analytics & BI Engagement*
+
+> “Working with Ismayil on mobile prototypes is effortless. He translates Figma flows into responsive Flutter and SwiftUI screens quickly while keeping state clean and maintainable.” — *UI/UX Collaborator, Mobile App Prototypes*
+
+> “Reliable under pressure and methodical when troubleshooting. Whether supporting internal infrastructure or verifying production data flows, he stays calm and documents root causes thoroughly.” — *Operations Team, Efir-az MMC*
+
+> “His QA mindset elevates every feature he ships—instead of assuming happy paths work, he hunts down permission bugs, validates edge states, and leaves codebases more resilient.” — *Frontend Engineering Partner*
+
+## Certifications & Achievements
+
+![Flutter Mobile Track](https://img.shields.io/badge/Flutter_&_Dart-Mobile_Track-02569B?style=flat-square&logo=flutter&logoColor=white) ![Swift & SwiftUI Track](https://img.shields.io/badge/Swift_&_SwiftUI-iOS_Engineering-F05138?style=flat-square&logo=swift&logoColor=white) ![Full-Stack Web](https://img.shields.io/badge/Full--Stack_Web-Verified_(2019--2021)-3178C6?style=flat-square&logo=typescript&logoColor=white) ![GitHub Milestone](https://img.shields.io/badge/GitHub-142_Repos_%7C_30d_Streak-1F883D?style=flat-square&logo=github&logoColor=white)
+
+- **Flutter & Dart Mobile Development** (*Mobile Track · Verified*) — Cross-platform Android UI, quiz flows, and modular Dart architecture ([`simpleFlutterExamApp`](https://github.com/IsmayilOfficial/simpleFlutterExamApp))
+- **Swift & SwiftUI iOS Engineering** (*iOS Track · Verified*) — Native iOS layouts, animated indicators, and weather interfaces ([`SwiftUI-Weather`](https://github.com/IsmayilOfficial/SwiftUI-Weather))
+- **Specialized Full-Stack Web Training** (*2019 – 2021 · Verified*) — HTML5, CSS3, TypeScript, React, React Native, and Node.js ([LinkedIn](https://www.linkedin.com/in/ismayil-tahmazov-3bab17141/))
+- **UI / UX & Interactive Prototyping** (*Completed*) — Design systems and wireframes with Figma, Adobe XD, and Photoshop ([`ISIPlay-iOS`](https://github.com/IsmayilOfficial/ISIPlay-iOS))
+- **QA Engineering & Bug-Hunting Practice** (*Achievement*) — Edge-case validation, Playwright, Pytest, Postman, and SQL verification
+- **140+ Open-Source Repositories & 30-Day Streak** (*Milestone*) — 1,625+ annual contributions on [`@IsmayilOfficial`](https://github.com/IsmayilOfficial)
+
 ## GitHub Stats & Contribution Streak
 
 ![IsmayilOfficial's GitHub stats](https://github-readme-stats.vercel.app/api?username=IsmayilOfficial&show_icons=true&hide_border=true)

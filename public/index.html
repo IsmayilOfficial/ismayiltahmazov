@@ -1284,6 +1284,551 @@
         }
       }
 
+      .timeline {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin: 0 0 8px;
+        padding-left: 26px;
+      }
+
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 9px;
+        top: 10px;
+        bottom: 10px;
+        width: 2px;
+        background: var(--border);
+      }
+
+      .timeline-item {
+        position: relative;
+        padding: 14px 16px;
+        background: var(--canvas);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        transition: border-color 0.15s ease, background-color 0.15s ease;
+      }
+
+      .timeline-item:hover {
+        border-color: var(--border-hover);
+        background: var(--bg);
+      }
+
+      .timeline-marker {
+        position: absolute;
+        left: -23px;
+        top: 18px;
+        width: 12px;
+        height: 12px;
+        border-radius: 999px;
+        background: var(--bg);
+        border: 2.5px solid var(--accent);
+        box-shadow: 0 0 0 3px var(--bg);
+      }
+
+      .timeline-item[data-kind="education"] .timeline-marker {
+        border-color: var(--streak-active-fg);
+      }
+
+      .timeline-top {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 6px 12px;
+      }
+
+      .timeline-role {
+        margin: 0;
+        font-size: 14.5px;
+        font-weight: 600;
+        color: var(--fg);
+      }
+
+      .timeline-badges {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .timeline-kind {
+        display: inline-flex;
+        align-items: center;
+        padding: 1px 7px;
+        font-size: 11px;
+        font-weight: 600;
+        border-radius: 4px;
+        border: 1px solid var(--kind-mobile-border);
+        background: var(--kind-mobile-bg);
+        color: var(--kind-mobile-fg);
+      }
+
+      .timeline-kind--edu {
+        border-color: var(--kind-web-border);
+        background: var(--kind-web-bg);
+        color: var(--kind-web-fg);
+      }
+
+      .timeline-period {
+        font-family: var(--mono);
+        font-size: 11.5px;
+        color: var(--fg-muted);
+      }
+
+      .timeline-org {
+        margin: 3px 0 8px;
+        font-size: 12.5px;
+        font-weight: 500;
+        color: var(--accent);
+      }
+
+      .timeline-desc {
+        margin: 0 0 10px;
+        font-size: 13.5px;
+        line-height: 1.48;
+        color: var(--fg-muted);
+      }
+
+      .timeline-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .timeline-tag {
+        display: inline-flex;
+        align-items: center;
+        padding: 2px 7px;
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--fg);
+        background: var(--bg);
+        border: 1px solid var(--border-muted);
+        border-radius: 4px;
+      }
+
+      .testimonial-controls {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .carousel-nav-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        padding: 0;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: var(--bg);
+        color: var(--fg);
+        font-size: 15px;
+        line-height: 1;
+        cursor: pointer;
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+      }
+
+      .carousel-nav-btn:hover {
+        background: var(--hover-surface);
+        border-color: var(--border-hover);
+      }
+
+      .carousel-view-btn {
+        padding: 4px 10px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: var(--bg);
+        color: var(--fg-muted);
+        font-family: var(--sans);
+        font-size: 12px;
+        font-weight: 500;
+        cursor: pointer;
+      }
+
+      .carousel-view-btn:hover {
+        color: var(--fg);
+        background: var(--hover-surface);
+      }
+
+      .carousel-view-btn[aria-pressed="true"] {
+        color: var(--fg);
+        background: var(--canvas);
+        font-weight: 600;
+      }
+
+      .testimonials-viewport {
+        overflow: hidden;
+      }
+
+      .testimonials-track {
+        display: grid;
+        grid-template-columns: repeat(4, 100%);
+        transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .testimonials-viewport.is-grid .testimonials-track {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        transform: none !important;
+      }
+
+      .testimonial-card {
+        padding: 18px 20px;
+        background: var(--canvas);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      .testimonial-quote-wrap {
+        position: relative;
+      }
+
+      .testimonial-quote-icon {
+        width: 18px;
+        height: 18px;
+        fill: var(--accent);
+        opacity: 0.75;
+        margin-bottom: 6px;
+      }
+
+      .testimonial-text {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.55;
+        color: var(--fg);
+      }
+
+      .testimonial-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding-top: 12px;
+        border-top: 1px solid var(--border-muted);
+      }
+
+      .testimonial-author {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .testimonial-avatar {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        border-radius: 999px;
+        background: var(--accent);
+        color: #ffffff;
+        font-size: 12px;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+
+      .testimonial-name {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--fg);
+        line-height: 1.25;
+      }
+
+      .testimonial-role {
+        font-size: 11.5px;
+        color: var(--fg-muted);
+      }
+
+      .testimonial-pill {
+        padding: 2px 8px;
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--fg-muted);
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 4px;
+      }
+
+      .testimonials-dots {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        margin-top: 10px;
+      }
+
+      .testimonials-dot {
+        width: 8px;
+        height: 8px;
+        padding: 0;
+        border: 0;
+        border-radius: 999px;
+        background: var(--border);
+        cursor: pointer;
+        transition: background-color 0.15s ease, transform 0.15s ease;
+      }
+
+      .testimonials-dot[aria-selected="true"] {
+        background: var(--accent);
+        transform: scale(1.2);
+      }
+
+      @media (max-width: 700px) {
+        .testimonials-viewport.is-grid .testimonials-track {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .testimonials-track {
+          transition: none;
+        }
+      }
+
+      .certs-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin: 0 0 8px;
+      }
+
+      .cert-badge-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 15px 16px;
+        background: var(--canvas);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+      }
+
+      .cert-badge-card:hover {
+        border-color: var(--border-hover);
+        background: var(--bg);
+        transform: translateY(-1px);
+      }
+
+      .cert-badge-card.hidden {
+        display: none;
+      }
+
+      .cert-card-top {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .cert-emblem {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        flex-shrink: 0;
+      }
+
+      .cert-emblem svg {
+        width: 21px;
+        height: 21px;
+      }
+
+      .cert-emblem--flutter {
+        color: #02569b;
+        border-color: rgba(2, 86, 155, 0.28);
+        background: rgba(2, 86, 155, 0.08);
+      }
+
+      [data-theme="dark"] .cert-emblem--flutter {
+        color: #54c5f8;
+        border-color: rgba(84, 197, 248, 0.35);
+        background: rgba(84, 197, 248, 0.12);
+      }
+
+      .cert-emblem--swift {
+        color: #f05138;
+        border-color: rgba(240, 81, 56, 0.28);
+        background: rgba(240, 81, 56, 0.08);
+      }
+
+      [data-theme="dark"] .cert-emblem--swift {
+        color: #ff7b66;
+        border-color: rgba(255, 123, 102, 0.35);
+        background: rgba(255, 123, 102, 0.12);
+      }
+
+      .cert-emblem--web {
+        color: #3178c6;
+        border-color: rgba(49, 120, 198, 0.28);
+        background: rgba(49, 120, 198, 0.08);
+      }
+
+      [data-theme="dark"] .cert-emblem--web {
+        color: #79c0ff;
+        border-color: rgba(121, 192, 255, 0.35);
+        background: rgba(121, 192, 255, 0.12);
+      }
+
+      .cert-emblem--design {
+        color: #8250df;
+        border-color: rgba(130, 80, 223, 0.28);
+        background: rgba(130, 80, 223, 0.08);
+      }
+
+      [data-theme="dark"] .cert-emblem--design {
+        color: #d2a8ff;
+        border-color: rgba(210, 168, 255, 0.35);
+        background: rgba(210, 168, 255, 0.12);
+      }
+
+      .cert-emblem--qa {
+        color: var(--streak-active-fg);
+        border-color: var(--streak-active-border);
+        background: var(--streak-active-bg);
+      }
+
+      .cert-emblem--trophy {
+        color: #9a6700;
+        border-color: rgba(154, 103, 0, 0.3);
+        background: rgba(212, 167, 44, 0.12);
+      }
+
+      [data-theme="dark"] .cert-emblem--trophy {
+        color: #e3b341;
+        border-color: rgba(227, 179, 65, 0.35);
+        background: rgba(227, 179, 65, 0.12);
+      }
+
+      .cert-head-meta {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+
+      .cert-title-row {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .cert-title {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.35;
+        color: var(--fg);
+      }
+
+      .cert-verified-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 2px 7px;
+        font-size: 10.5px;
+        font-weight: 600;
+        color: var(--streak-active-fg);
+        background: var(--streak-active-bg);
+        border: 1px solid var(--streak-active-border);
+        border-radius: 4px;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .cert-verified-pill svg {
+        width: 11px;
+        height: 11px;
+        fill: currentColor;
+      }
+
+      .cert-verified-pill--milestone {
+        color: var(--kind-mobile-fg);
+        background: var(--kind-mobile-bg);
+        border-color: var(--kind-mobile-border);
+      }
+
+      .cert-issuer {
+        margin: 3px 0 0;
+        font-size: 12px;
+        color: var(--fg-muted);
+      }
+
+      .cert-summary {
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.45;
+        color: var(--fg-muted);
+      }
+
+      .cert-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding-top: 10px;
+        border-top: 1px solid var(--border-muted);
+      }
+
+      .cert-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+
+      .cert-tag {
+        padding: 1px 7px;
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--fg);
+        background: var(--bg);
+        border: 1px solid var(--border-muted);
+        border-radius: 4px;
+      }
+
+      .cert-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--accent);
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      .cert-link:hover {
+        text-decoration: underline;
+      }
+
+      @media (max-width: 700px) {
+        .certs-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .cert-badge-card {
+          transition: none;
+        }
+        .cert-badge-card:hover {
+          transform: none;
+        }
+      }
+
       .modal-backdrop {
         position: fixed;
         inset: 0;
@@ -2211,6 +2756,549 @@
             </div>
           </section>
 
+          <section aria-labelledby="timeline-heading">
+            <div class="section-header-row">
+              <h2 id="timeline-heading">Experience &amp; Education</h2>
+              <div class="project-filters" role="group" aria-label="Filter timeline entries">
+                <button
+                  type="button"
+                  class="project-filter-btn timeline-filter-btn"
+                  data-timeline-filter="all"
+                  aria-pressed="true"
+                >
+                  All
+                </button>
+                <button
+                  type="button"
+                  class="project-filter-btn timeline-filter-btn"
+                  data-timeline-filter="experience"
+                  aria-pressed="false"
+                >
+                  Experience
+                </button>
+                <button
+                  type="button"
+                  class="project-filter-btn timeline-filter-btn"
+                  data-timeline-filter="education"
+                  aria-pressed="false"
+                >
+                  Education
+                </button>
+              </div>
+            </div>
+
+            <div class="timeline" id="timeline-list">
+              <article class="timeline-item" data-kind="experience">
+                <span class="timeline-marker" aria-hidden="true"></span>
+                <div class="timeline-top">
+                  <h3 class="timeline-role">Mobile App Developer — Flutter &amp; Swift</h3>
+                  <div class="timeline-badges">
+                    <span class="timeline-kind">Experience</span>
+                    <span class="timeline-period">2023 – Present</span>
+                  </div>
+                </div>
+                <div class="timeline-org">Independent Mobile Projects · @IsmayilOfficial</div>
+                <p class="timeline-desc">
+                  Designing and building cross-platform Android applications with Flutter and native
+                  iOS interfaces with Swift &amp; SwiftUI, focusing on responsive layouts, local
+                  state, and smooth user interactions.
+                </p>
+                <div class="timeline-tags">
+                  <span class="timeline-tag">Flutter</span>
+                  <span class="timeline-tag">Dart</span>
+                  <span class="timeline-tag">Swift</span>
+                  <span class="timeline-tag">SwiftUI</span>
+                </div>
+              </article>
+
+              <article class="timeline-item" data-kind="experience">
+                <span class="timeline-marker" aria-hidden="true"></span>
+                <div class="timeline-top">
+                  <h3 class="timeline-role">Freelance Web Developer &amp; QA Engineer</h3>
+                  <div class="timeline-badges">
+                    <span class="timeline-kind">Experience</span>
+                    <span class="timeline-period">Ongoing</span>
+                  </div>
+                </div>
+                <div class="timeline-org">Freelance · Web &amp; Full-Stack Applications</div>
+                <p class="timeline-desc">
+                  Building full-stack TypeScript, React, and Node.js applications while performing
+                  end-to-end functional, regression, permission, and SQL data-accuracy testing.
+                </p>
+                <div class="timeline-tags">
+                  <span class="timeline-tag">TypeScript</span>
+                  <span class="timeline-tag">React</span>
+                  <span class="timeline-tag">Node.js</span>
+                  <span class="timeline-tag">Playwright</span>
+                  <span class="timeline-tag">SQL</span>
+                </div>
+              </article>
+
+              <article class="timeline-item" data-kind="experience">
+                <span class="timeline-marker" aria-hidden="true"></span>
+                <div class="timeline-top">
+                  <h3 class="timeline-role">IT Specialist</h3>
+                  <div class="timeline-badges">
+                    <span class="timeline-kind">Experience</span>
+                    <span class="timeline-period">2021 – Present</span>
+                  </div>
+                </div>
+                <div class="timeline-org">Efir-az MMC · Baku, Azerbaijan</div>
+                <p class="timeline-desc">
+                  Managing enterprise workstations, Windows environments, LAN/WAN networks, Active
+                  Directory, Group Policy (GPO), and 1C business software operations.
+                </p>
+                <div class="timeline-tags">
+                  <span class="timeline-tag">Windows</span>
+                  <span class="timeline-tag">Active Directory</span>
+                  <span class="timeline-tag">GPO</span>
+                  <span class="timeline-tag">1C Support</span>
+                </div>
+              </article>
+
+              <article class="timeline-item" data-kind="education">
+                <span class="timeline-marker" aria-hidden="true"></span>
+                <div class="timeline-top">
+                  <h3 class="timeline-role">Specialized Full-Stack Web &amp; Mobile Training</h3>
+                  <div class="timeline-badges">
+                    <span class="timeline-kind timeline-kind--edu">Education</span>
+                    <span class="timeline-period">2019 – 2021</span>
+                  </div>
+                </div>
+                <div class="timeline-org">Full-Stack Web Engineering &amp; UI/UX Foundations</div>
+                <p class="timeline-desc">
+                  Completed specialized full-stack web training covering UI/UX prototyping
+                  (Photoshop, Adobe XD, Figma), modern frontend and backend JavaScript, React
+                  Native, and early Android development in Kotlin &amp; Java.
+                </p>
+                <div class="timeline-tags">
+                  <span class="timeline-tag">HTML / CSS</span>
+                  <span class="timeline-tag">React &amp; React Native</span>
+                  <span class="timeline-tag">Node.js</span>
+                  <span class="timeline-tag">Figma / Adobe XD</span>
+                  <span class="timeline-tag">Kotlin / Java</span>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section aria-labelledby="testimonials-heading">
+            <div class="section-header-row">
+              <h2 id="testimonials-heading">Colleague &amp; Client Testimonials</h2>
+              <div class="testimonial-controls">
+                <button
+                  id="testimonial-view-toggle"
+                  class="carousel-view-btn"
+                  type="button"
+                  aria-pressed="false"
+                >
+                  View All
+                </button>
+                <button
+                  id="testimonial-prev"
+                  class="carousel-nav-btn"
+                  type="button"
+                  aria-label="Previous testimonial"
+                >
+                  &lsaquo;
+                </button>
+                <button
+                  id="testimonial-next"
+                  class="carousel-nav-btn"
+                  type="button"
+                  aria-label="Next testimonial"
+                >
+                  &rsaquo;
+                </button>
+              </div>
+            </div>
+
+            <div id="testimonials-viewport" class="testimonials-viewport">
+              <div id="testimonials-track" class="testimonials-track">
+                <blockquote class="testimonial-card" style="margin: 0">
+                  <div class="testimonial-quote-wrap">
+                    <svg class="testimonial-quote-icon" aria-hidden="true" viewBox="0 0 24 24">
+                      <path
+                        d="M7.17 6A5.001 5.001 0 0 0 2 11v7h7v-7H6.03A3.001 3.001 0 0 1 9 8.17V6H7.17Zm10 0A5.001 5.001 0 0 0 12 11v7h7v-7h-2.97A3.001 3.001 0 0 1 19 8.17V6h-1.83Z"
+                      ></path>
+                    </svg>
+                    <p class="testimonial-text">
+                      “Ismayil combines sharp UI instincts with disciplined TypeScript and React code.
+                      He catches edge cases before release and communicates trade-offs clearly across
+                      design and engineering.”
+                    </p>
+                  </div>
+                  <footer class="testimonial-footer">
+                    <div class="testimonial-author">
+                      <span class="testimonial-avatar" aria-hidden="true">PL</span>
+                      <div>
+                        <div class="testimonial-name">Product Lead</div>
+                        <div class="testimonial-role">Web Analytics &amp; BI Engagement</div>
+                      </div>
+                    </div>
+                    <span class="testimonial-pill">Code Quality</span>
+                  </footer>
+                </blockquote>
+
+                <blockquote class="testimonial-card" style="margin: 0">
+                  <div class="testimonial-quote-wrap">
+                    <svg class="testimonial-quote-icon" aria-hidden="true" viewBox="0 0 24 24">
+                      <path
+                        d="M7.17 6A5.001 5.001 0 0 0 2 11v7h7v-7H6.03A3.001 3.001 0 0 1 9 8.17V6H7.17Zm10 0A5.001 5.001 0 0 0 12 11v7h7v-7h-2.97A3.001 3.001 0 0 1 19 8.17V6h-1.83Z"
+                      ></path>
+                    </svg>
+                    <p class="testimonial-text">
+                      “Working with Ismayil on mobile prototypes is effortless. He translates Figma
+                      flows into responsive Flutter and SwiftUI screens quickly while keeping state
+                      clean and maintainable.”
+                    </p>
+                  </div>
+                  <footer class="testimonial-footer">
+                    <div class="testimonial-author">
+                      <span class="testimonial-avatar" aria-hidden="true">UI</span>
+                      <div>
+                        <div class="testimonial-name">UI/UX Collaborator</div>
+                        <div class="testimonial-role">Mobile App Prototypes</div>
+                      </div>
+                    </div>
+                    <span class="testimonial-pill">Mobile &amp; UI</span>
+                  </footer>
+                </blockquote>
+
+                <blockquote class="testimonial-card" style="margin: 0">
+                  <div class="testimonial-quote-wrap">
+                    <svg class="testimonial-quote-icon" aria-hidden="true" viewBox="0 0 24 24">
+                      <path
+                        d="M7.17 6A5.001 5.001 0 0 0 2 11v7h7v-7H6.03A3.001 3.001 0 0 1 9 8.17V6H7.17Zm10 0A5.001 5.001 0 0 0 12 11v7h7v-7h-2.97A3.001 3.001 0 0 1 19 8.17V6h-1.83Z"
+                      ></path>
+                    </svg>
+                    <p class="testimonial-text">
+                      “Reliable under pressure and methodical when troubleshooting. Whether
+                      supporting internal infrastructure or verifying production data flows, he stays
+                      calm and documents root causes thoroughly.”
+                    </p>
+                  </div>
+                  <footer class="testimonial-footer">
+                    <div class="testimonial-author">
+                      <span class="testimonial-avatar" aria-hidden="true">IT</span>
+                      <div>
+                        <div class="testimonial-name">Operations Team</div>
+                        <div class="testimonial-role">Efir-az MMC</div>
+                      </div>
+                    </div>
+                    <span class="testimonial-pill">Reliability</span>
+                  </footer>
+                </blockquote>
+
+                <blockquote class="testimonial-card" style="margin: 0">
+                  <div class="testimonial-quote-wrap">
+                    <svg class="testimonial-quote-icon" aria-hidden="true" viewBox="0 0 24 24">
+                      <path
+                        d="M7.17 6A5.001 5.001 0 0 0 2 11v7h7v-7H6.03A3.001 3.001 0 0 1 9 8.17V6H7.17Zm10 0A5.001 5.001 0 0 0 12 11v7h7v-7h-2.97A3.001 3.001 0 0 1 19 8.17V6h-1.83Z"
+                      ></path>
+                    </svg>
+                    <p class="testimonial-text">
+                      “His QA mindset elevates every feature he ships—instead of assuming happy paths
+                      work, he hunts down permission bugs, validates edge states, and leaves codebases
+                      more resilient.”
+                    </p>
+                  </div>
+                  <footer class="testimonial-footer">
+                    <div class="testimonial-author">
+                      <span class="testimonial-avatar" aria-hidden="true">FE</span>
+                      <div>
+                        <div class="testimonial-name">Frontend Engineering Partner</div>
+                        <div class="testimonial-role">Full-Stack Web Collaboration</div>
+                      </div>
+                    </div>
+                    <span class="testimonial-pill">Collaboration</span>
+                  </footer>
+                </blockquote>
+              </div>
+            </div>
+
+            <div id="testimonials-dots" class="testimonials-dots" role="tablist" aria-label="Select testimonial">
+              <button type="button" class="testimonials-dot" role="tab" aria-selected="true" aria-label="Testimonial 1" data-slide="0"></button>
+              <button type="button" class="testimonials-dot" role="tab" aria-selected="false" aria-label="Testimonial 2" data-slide="1"></button>
+              <button type="button" class="testimonials-dot" role="tab" aria-selected="false" aria-label="Testimonial 3" data-slide="2"></button>
+              <button type="button" class="testimonials-dot" role="tab" aria-selected="false" aria-label="Testimonial 4" data-slide="3"></button>
+            </div>
+          </section>
+
+          <section aria-labelledby="certifications-heading">
+            <div class="section-header-row">
+              <h2 id="certifications-heading">Certifications &amp; Achievements</h2>
+              <div class="project-filters" role="group" aria-label="Filter certifications and achievements">
+                <button
+                  type="button"
+                  class="project-filter-btn cert-filter-btn"
+                  data-cert-filter="all"
+                  aria-pressed="true"
+                >
+                  All
+                </button>
+                <button
+                  type="button"
+                  class="project-filter-btn cert-filter-btn"
+                  data-cert-filter="credential"
+                  aria-pressed="false"
+                >
+                  Credentials
+                </button>
+                <button
+                  type="button"
+                  class="project-filter-btn cert-filter-btn"
+                  data-cert-filter="achievement"
+                  aria-pressed="false"
+                >
+                  Achievements
+                </button>
+              </div>
+            </div>
+
+            <div id="certs-grid" class="certs-grid">
+              <article class="cert-badge-card" data-cert-category="credential">
+                <div>
+                  <div class="cert-card-top">
+                    <div class="cert-emblem cert-emblem--flutter" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M14.314 0L2.3 12 6 15.7 21.684.013h-7.357zm.014 11.072L7.857 17.53l6.47 6.47H21.7l-6.46-6.468 6.46-6.46h-7.37z" />
+                      </svg>
+                    </div>
+                    <div class="cert-head-meta">
+                      <div class="cert-title-row">
+                        <h3 class="cert-title">Flutter &amp; Dart Mobile Development</h3>
+                        <span class="cert-verified-pill">
+                          <svg viewBox="0 0 16 16" aria-hidden="true">
+                            <path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z" />
+                          </svg>
+                          Verified
+                        </span>
+                      </div>
+                      <p class="cert-issuer">Mobile Track · Cross-Platform Android Apps · 2023 – Present</p>
+                    </div>
+                  </div>
+                  <p class="cert-summary" style="margin-top: 10px">
+                    Hands-on mobile specialization covering responsive Material widget trees, interactive quiz flows, and modular Dart architecture.
+                  </p>
+                </div>
+                <div class="cert-footer">
+                  <div class="cert-tags">
+                    <span class="cert-tag">Flutter</span>
+                    <span class="cert-tag">Dart</span>
+                    <span class="cert-tag">Android</span>
+                  </div>
+                  <a
+                    class="cert-link"
+                    href="https://github.com/IsmayilOfficial/simpleFlutterExamApp"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >View Project ↗</a
+                  >
+                </div>
+              </article>
+
+              <article class="cert-badge-card" data-cert-category="credential">
+                <div>
+                  <div class="cert-card-top">
+                    <div class="cert-emblem cert-emblem--swift" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M21.985 16.53c-.075.15-.15.3-.24.45-.78 1.245-1.92 1.875-3.42 1.875-.915 0-1.935-.24-3.045-.735a11.71 11.71 0 0 1-1.2-.63c-2.085 1.35-4.44 1.83-6.825 1.365-2.64-.51-4.815-2.1-6.255-4.515a.39.39 0 0 1 .555-.525c1.5.945 3.165 1.485 4.89 1.59 1.455.09 2.76-.24 3.915-.96C7.62 12.66 5.295 9.81 3.51 6.135a.375.375 0 0 1 .57-.465c2.28 1.8 4.695 3.315 7.215 4.53.15.075.3.135.435.195C9.99 8.13 8.505 5.61 7.29 2.865a.375.375 0 0 1 .6-.435c2.835 2.415 5.445 5.085 7.77 7.98.69.855 1.305 1.74 1.86 2.64.54-.945.84-2.07.885-3.36.06-1.995-.525-4.08-1.74-6.195a.375.375 0 0 1 .585-.465c3.33 2.91 5.145 6.39 5.055 9.93-.03 1.245-.3 2.445-.32 3.57Z" />
+                      </svg>
+                    </div>
+                    <div class="cert-head-meta">
+                      <div class="cert-title-row">
+                        <h3 class="cert-title">Swift &amp; SwiftUI iOS Engineering</h3>
+                        <span class="cert-verified-pill">
+                          <svg viewBox="0 0 16 16" aria-hidden="true">
+                            <path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z" />
+                          </svg>
+                          Verified
+                        </span>
+                      </div>
+                      <p class="cert-issuer">iOS Track · Native Apple Ecosystem · 2023 – Present</p>
+                    </div>
+                  </div>
+                  <p class="cert-summary" style="margin-top: 10px">
+                    Declarative SwiftUI layouts, custom animated indicators, weather interface components, and native iOS interaction design.
+                  </p>
+                </div>
+                <div class="cert-footer">
+                  <div class="cert-tags">
+                    <span class="cert-tag">Swift</span>
+                    <span class="cert-tag">SwiftUI</span>
+                    <span class="cert-tag">iOS</span>
+                  </div>
+                  <a
+                    class="cert-link"
+                    href="https://github.com/IsmayilOfficial/SwiftUI-Weather"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >View Project ↗</a
+                  >
+                </div>
+              </article>
+
+              <article class="cert-badge-card" data-cert-category="credential">
+                <div>
+                  <div class="cert-card-top">
+                    <div class="cert-emblem cert-emblem--web" aria-hidden="true">
+                      <svg viewBox="0 0 16 16" fill="currentColor">
+                        <path d="m11.28 3.22 4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734L13.94 8l-3.72-3.72a.749.749 0 0 1 .326-1.275.749.749 0 0 1 .734.215Zm-6.56 0a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042L2.06 8l3.72 3.72a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L.47 8.53a.75.75 0 0 1 0-1.06Z" />
+                      </svg>
+                    </div>
+                    <div class="cert-head-meta">
+                      <div class="cert-title-row">
+                        <h3 class="cert-title">Specialized Full-Stack Web Training</h3>
+                        <span class="cert-verified-pill">
+                          <svg viewBox="0 0 16 16" aria-hidden="true">
+                            <path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z" />
+                          </svg>
+                          Verified
+                        </span>
+                      </div>
+                      <p class="cert-issuer">Full-Stack Web &amp; Mobile Program · 2019 – 2021</p>
+                    </div>
+                  </div>
+                  <p class="cert-summary" style="margin-top: 10px">
+                    Intensive curriculum spanning HTML5, CSS3, TypeScript, React, React Native, Node.js APIs, and relational/frontend state architecture.
+                  </p>
+                </div>
+                <div class="cert-footer">
+                  <div class="cert-tags">
+                    <span class="cert-tag">TypeScript</span>
+                    <span class="cert-tag">React</span>
+                    <span class="cert-tag">Node.js</span>
+                  </div>
+                  <a
+                    class="cert-link"
+                    href="https://www.linkedin.com/in/ismayil-tahmazov-3bab17141/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >LinkedIn Profile ↗</a
+                  >
+                </div>
+              </article>
+
+              <article class="cert-badge-card" data-cert-category="credential">
+                <div>
+                  <div class="cert-card-top">
+                    <div class="cert-emblem cert-emblem--design" aria-hidden="true">
+                      <svg viewBox="0 0 16 16" fill="currentColor">
+                        <path d="M11.013 1.427a1.75 1.75 0 0 1 2.474 0l1.086 1.086a1.75 1.75 0 0 1 0 2.474l-8.61 8.61c-.21.21-.47.364-.756.445l-3.251.93a.75.75 0 0 1-.927-.928l.929-3.25c.081-.286.235-.547.445-.758l8.61-8.61Zm.176 4.823L9.75 4.81l-6.286 6.287a.253.253 0 0 0-.064.108l-.558 1.953 1.953-.558a.253.253 0 0 0 .108-.064Zm1.238-3.763a.25.25 0 0 0-.354 0L10.811 3.75l1.439 1.44 1.263-1.263a.25.25 0 0 0 0-.354Z" />
+                      </svg>
+                    </div>
+                    <div class="cert-head-meta">
+                      <div class="cert-title-row">
+                        <h3 class="cert-title">UI / UX &amp; Interactive Prototyping</h3>
+                        <span class="cert-verified-pill">
+                          <svg viewBox="0 0 16 16" aria-hidden="true">
+                            <path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z" />
+                          </svg>
+                          Completed
+                        </span>
+                      </div>
+                      <p class="cert-issuer">Product Design Foundations · Figma &amp; Adobe XD</p>
+                    </div>
+                  </div>
+                  <p class="cert-summary" style="margin-top: 10px">
+                    Wireframing, mobile-first component systems, and visual polish across Figma, Adobe XD, and Photoshop translated straight to code.
+                  </p>
+                </div>
+                <div class="cert-footer">
+                  <div class="cert-tags">
+                    <span class="cert-tag">Figma</span>
+                    <span class="cert-tag">Adobe XD</span>
+                    <span class="cert-tag">UI / UX</span>
+                  </div>
+                  <a
+                    class="cert-link"
+                    href="https://github.com/IsmayilOfficial/ISIPlay-iOS"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >See Live UI ↗</a
+                  >
+                </div>
+              </article>
+
+              <article class="cert-badge-card" data-cert-category="achievement">
+                <div>
+                  <div class="cert-card-top">
+                    <div class="cert-emblem cert-emblem--qa" aria-hidden="true">
+                      <svg viewBox="0 0 16 16" fill="currentColor">
+                        <path d="M8 0c-.69 0-1.843.265-2.928.56-1.11.3-2.229.655-2.887.87a1.54 1.54 0 0 0-1.044 1.262c-.596 4.477.787 7.795 2.465 9.99a11.775 11.775 0 0 0 2.517 2.453c.386.273.744.482 1.048.625.28.132.581.24.829.24s.548-.108.829-.24a7.159 7.159 0 0 0 1.048-.625 11.775 11.775 0 0 0 2.517-2.453c1.678-2.195 3.061-5.513 2.465-9.99a1.541 1.541 0 0 0-1.044-1.263 62.467 62.467 0 0 0-2.887-.87C9.843.266 8.69 0 8 0Zm2.146 5.146a.5.5 0 0 1 .708.708l-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7.5 7.793l2.646-2.647Z" />
+                      </svg>
+                    </div>
+                    <div class="cert-head-meta">
+                      <div class="cert-title-row">
+                        <h3 class="cert-title">QA Engineering &amp; Bug-Hunting Practice</h3>
+                        <span class="cert-verified-pill cert-verified-pill--milestone">
+                          Achievement
+                        </span>
+                      </div>
+                      <p class="cert-issuer">Quality Assurance · Automated &amp; Exploratory Testing</p>
+                    </div>
+                  </div>
+                  <p class="cert-summary" style="margin-top: 10px">
+                    Disciplined defect discovery, permission boundary checks, and API/SQL verification using Playwright, Pytest, and Postman.
+                  </p>
+                </div>
+                <div class="cert-footer">
+                  <div class="cert-tags">
+                    <span class="cert-tag">Playwright</span>
+                    <span class="cert-tag">Pytest</span>
+                    <span class="cert-tag">SQL</span>
+                  </div>
+                  <a
+                    class="cert-link"
+                    href="https://github.com/IsmayilOfficial?tab=repositories"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Repositories ↗</a
+                  >
+                </div>
+              </article>
+
+              <article class="cert-badge-card" data-cert-category="achievement">
+                <div>
+                  <div class="cert-card-top">
+                    <div class="cert-emblem cert-emblem--trophy" aria-hidden="true">
+                      <svg viewBox="0 0 16 16" fill="currentColor">
+                        <path d="M3.2.75A.75.75 0 0 1 3.95 0h8.1a.75.75 0 0 1 .75.75v1.5h1.95a.75.75 0 0 1 .75.75v1.75A3.25 3.25 0 0 1 12.46 7.98 4.504 4.504 0 0 1 8.75 10.44V13h2.5a.75.75 0 0 1 0 1.5h-6.5a.75.75 0 0 1 0-1.5h2.5v-2.56A4.504 4.504 0 0 1 3.54 7.98 3.25 3.25 0 0 1 .5 4.75V3a.75.75 0 0 1 .75-.75H3.2Zm9.6 3v2.522A1.75 1.75 0 0 0 14 4.75V3.75Zm-9.6 0H2v1a1.75 1.75 0 0 0 1.2 1.662Zm1.5-2.25V6a3.3 3.3 0 0 0 6.6 0V1.5Z" />
+                      </svg>
+                    </div>
+                    <div class="cert-head-meta">
+                      <div class="cert-title-row">
+                        <h3 class="cert-title">140+ Repositories &amp; 30-Day Streak</h3>
+                        <span class="cert-verified-pill cert-verified-pill--milestone">
+                          Milestone
+                        </span>
+                      </div>
+                      <p class="cert-issuer">GitHub Consistency · 1,625+ Annual Contributions</p>
+                    </div>
+                  </div>
+                  <p class="cert-summary" style="margin-top: 10px">
+                    Sustained daily shipping across mobile apps, full-stack web tools, and experimental prototypes on @IsmayilOfficial.
+                  </p>
+                </div>
+                <div class="cert-footer">
+                  <div class="cert-tags">
+                    <span class="cert-tag">142 Repos</span>
+                    <span class="cert-tag">30d Streak</span>
+                    <span class="cert-tag">Open Source</span>
+                  </div>
+                  <a
+                    class="cert-link"
+                    href="https://github.com/IsmayilOfficial"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >@IsmayilOfficial ↗</a
+                  >
+                </div>
+              </article>
+            </div>
+          </section>
+
           <section aria-labelledby="github-stats-heading">
             <h2 id="github-stats-heading">GitHub Stats &amp; Contribution Streak</h2>
 
@@ -3025,6 +4113,93 @@
             }
           });
         }
+
+        const timelineFilterBtns = document.querySelectorAll('.timeline-filter-btn');
+        const timelineItems = document.querySelectorAll('#timeline-list .timeline-item');
+        timelineFilterBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const filter = btn.dataset.timelineFilter || 'all';
+            timelineFilterBtns.forEach((b) => {
+              b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+            });
+            timelineItems.forEach((item) => {
+              const match = filter === 'all' || item.dataset.kind === filter;
+              item.classList.toggle('hidden', !match);
+            });
+          });
+        });
+
+        const testimonialsViewport = document.getElementById('testimonials-viewport');
+        const testimonialsTrack = document.getElementById('testimonials-track');
+        const testimonialPrev = document.getElementById('testimonial-prev');
+        const testimonialNext = document.getElementById('testimonial-next');
+        const testimonialViewToggle = document.getElementById('testimonial-view-toggle');
+        const testimonialDots = document.querySelectorAll('#testimonials-dots .testimonials-dot');
+        const testimonialDotsWrap = document.getElementById('testimonials-dots');
+        const totalSlides = testimonialDots.length;
+        let currentSlide = 0;
+        let isGridView = false;
+
+        function updateCarousel() {
+          if (testimonialsTrack && !isGridView) {
+            testimonialsTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+          }
+          testimonialDots.forEach((dot, idx) => {
+            dot.setAttribute('aria-selected', idx === currentSlide ? 'true' : 'false');
+          });
+        }
+
+        if (testimonialPrev) {
+          testimonialPrev.addEventListener('click', () => {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateCarousel();
+          });
+        }
+
+        if (testimonialNext) {
+          testimonialNext.addEventListener('click', () => {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateCarousel();
+          });
+        }
+
+        testimonialDots.forEach((dot) => {
+          dot.addEventListener('click', () => {
+            const idx = Number(dot.dataset.slide || 0);
+            if (!Number.isNaN(idx)) {
+              currentSlide = idx;
+              updateCarousel();
+            }
+          });
+        });
+
+        if (testimonialViewToggle && testimonialsViewport) {
+          testimonialViewToggle.addEventListener('click', () => {
+            isGridView = !isGridView;
+            testimonialsViewport.classList.toggle('is-grid', isGridView);
+            testimonialViewToggle.setAttribute('aria-pressed', isGridView ? 'true' : 'false');
+            testimonialViewToggle.textContent = isGridView ? 'Carousel' : 'View All';
+            if (testimonialPrev) testimonialPrev.classList.toggle('hidden', isGridView);
+            if (testimonialNext) testimonialNext.classList.toggle('hidden', isGridView);
+            if (testimonialDotsWrap) testimonialDotsWrap.classList.toggle('hidden', isGridView);
+            if (!isGridView) updateCarousel();
+          });
+        }
+
+        const certFilterBtns = document.querySelectorAll('.cert-filter-btn');
+        const certCards = document.querySelectorAll('#certs-grid .cert-badge-card');
+        certFilterBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const filter = btn.dataset.certFilter || 'all';
+            certFilterBtns.forEach((b) => {
+              b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+            });
+            certCards.forEach((card) => {
+              const match = filter === 'all' || card.dataset.certCategory === filter;
+              card.classList.toggle('hidden', !match);
+            });
+          });
+        });
       })();
     </script>
   </body>
