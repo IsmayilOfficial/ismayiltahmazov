@@ -29,6 +29,7 @@ let projectsCache = null;
 let projectsCacheExpiresAt = 0;
 let reposCache = null;
 let reposCacheExpiresAt = 0;
+const repoReadmeCache = new Map();
 
 const adminSessions = new Map();
 const loginAttempts = new Map();
@@ -1311,6 +1312,169 @@ app.get('/api/github-repos', async (req, res) => {
     }
     res.status(502).json({
       error: err instanceof Error ? err.message : 'Unable to fetch GitHub repositories',
+    });
+  }
+});
+
+async function fetchRepoDetailsAndReadme(repoName, forceRefresh = false) {
+  const key = repoName.toLowerCase();
+  const now = Date.now();
+  const cached = repoReadmeCache.get(key);
+  if (!forceRefresh && cached && now < cached.expiresAt) {
+    return cached.data;
+  }
+
+  const cachedRepoMeta = reposCache?.repos?.find((r) => r.name.toLowerCase() === key) || null;
+  const apiHeaders = {
+    'User-Agent': 'ismayiltahmazov-readme-viewer',
+    Accept: 'application/vnd.github+json',
+  };
+  const webHeaders = {
+    'User-Agent': 'ismayiltahmazov-readme-viewer',
+  };
+
+  let meta = {
+    name: cachedRepoMeta?.name || repoName,
+    description: cachedRepoMeta?.description || '',
+    language: cachedRepoMeta?.language || '',
+    stars: cachedRepoMeta?.stars ?? 0,
+    forks: cachedRepoMeta?.forks ?? 0,
+    defaultBranch: 'main',
+    updatedAt: cachedRepoMeta?.updatedAt || '',
+    topics: Array.isArray(cachedRepoMeta?.topics) ? cachedRepoMeta.topics : [],
+    homepage: '',
+    isFork: Boolean(cachedRepoMeta?.isFork),
+    url: `https://github.com/${GITHUB_USERNAME}/${encodeURIComponent(repoName)}`,
+  };
+
+  try {
+    const metaRes = await fetch(
+      `https://api.github.com/repos/${GITHUB_USERNAME}/${encodeURIComponent(repoName)}`,
+      { headers: apiHeaders }
+    );
+    if (metaRes.ok) {
+      const d = await metaRes.json();
+      meta = {
+        name: d.name || meta.name,
+        description: d.description || meta.description,
+        language: d.language || meta.language,
+        stars: Number(d.stargazers_count) || 0,
+        forks: Number(d.forks_count) || 0,
+        defaultBranch: d.default_branch || 'main',
+        updatedAt: d.pushed_at || d.updated_at || meta.updatedAt,
+        topics: Array.isArray(d.topics) ? d.topics.slice(0, 8) : meta.topics,
+        homepage: typeof d.homepage === 'string' ? d.homepage.trim() : '',
+        isFork: Boolean(d.fork),
+        url: d.html_url || meta.url,
+      };
+    }
+  } catch {
+    // Use cached/seed metadata if REST API is unreachable
+  }
+
+  let readme = '';
+  let source = 'none';
+
+  // 1. Try raw README via GitHub API raw endpoint
+  try {
+    const rawRes = await fetch(
+      `https://api.github.com/repos/${GITHUB_USERNAME}/${encodeURIComponent(meta.name)}/readme`,
+      {
+        headers: {
+          'User-Agent': 'ismayiltahmazov-readme-viewer',
+          Accept: 'application/vnd.github.raw+json',
+        },
+      }
+    );
+    if (rawRes.ok) {
+      readme = await rawRes.text();
+      source = 'github-api';
+    }
+  } catch {
+    // Try raw.githubusercontent.com below
+  }
+
+  // 2. Fallback to raw.githubusercontent.com across common branch & filename variants
+  if (!readme) {
+    const branches = Array.from(new Set([meta.defaultBranch || 'main', 'main', 'master']));
+    const candidates = ['README.md', 'readme.md', 'Readme.md'];
+    for (const branch of branches) {
+      if (readme) break;
+      for (const file of candidates) {
+        try {
+          const r = await fetch(
+            `https://raw.githubusercontent.com/${GITHUB_USERNAME}/${encodeURIComponent(meta.name)}/${encodeURIComponent(branch)}/${file}`,
+            { headers: webHeaders }
+          );
+          if (r.ok) {
+            readme = await r.text();
+            meta.defaultBranch = branch;
+            source = 'raw-github';
+            break;
+          }
+        } catch {
+          // Continue to next candidate
+        }
+      }
+    }
+  }
+
+  // 3. Fallback to GitHub repository HTML README article if raw fetch failed
+  if (!readme) {
+    try {
+      const htmlRes = await fetch(
+        `https://github.com/${GITHUB_USERNAME}/${encodeURIComponent(meta.name)}`,
+        { headers: webHeaders }
+      );
+      if (htmlRes.ok) {
+        const html = await htmlRes.text();
+        const artMatch = html.match(/<article[^>]*class="[^"]*markdown-body[^"]*"[^>]*>([\s\S]*?)<\/article>/i);
+        if (artMatch) {
+          readme = stripTags(artMatch[1].replace(/<\/(p|li|h[1-6]|tr|div)>/gi, '\n'));
+          source = 'github-html';
+        }
+      }
+    } catch {
+      // Leave readme empty
+    }
+  }
+
+  const MAX_README_LEN = 64 * 1024;
+  if (readme.length > MAX_README_LEN) {
+    readme = `${readme.slice(0, MAX_README_LEN)}\n\n---\n*(Preview truncated at 64 KB)*`;
+  }
+
+  const payload = {
+    ...meta,
+    readme,
+    hasReadme: readme.trim().length > 0,
+    source,
+    rawBaseUrl: `https://raw.githubusercontent.com/${GITHUB_USERNAME}/${encodeURIComponent(meta.name)}/${encodeURIComponent(meta.defaultBranch || 'main')}/`,
+    repoBaseUrl: `https://github.com/${GITHUB_USERNAME}/${encodeURIComponent(meta.name)}/blob/${encodeURIComponent(meta.defaultBranch || 'main')}/`,
+    fetchedAt: new Date().toISOString(),
+  };
+
+  repoReadmeCache.set(key, {
+    data: payload,
+    expiresAt: now + CACHE_TTL_MS,
+  });
+
+  return payload;
+}
+
+app.get('/api/github-repo/:name/readme', async (req, res) => {
+  const repoName = String(req.params.name || '').trim();
+  if (!/^[a-zA-Z0-9._-]{1,100}$/.test(repoName)) {
+    res.status(400).json({ error: 'Invalid repository name.' });
+    return;
+  }
+  const forceRefresh = req.query.refresh === '1';
+  try {
+    const data = await fetchRepoDetailsAndReadme(repoName, forceRefresh);
+    res.json(data);
+  } catch (err) {
+    res.status(502).json({
+      error: err instanceof Error ? err.message : 'Unable to fetch repository README',
     });
   }
 });

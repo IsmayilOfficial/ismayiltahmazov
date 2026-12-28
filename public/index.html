@@ -69,6 +69,7 @@
     <link rel="stylesheet" href="/assets/styles.css" />
   </head>
   <body>
+    <a id="skip-to-content" class="skip-link" href="#panel-preview">Skip to main content</a>
     <main class="page">
       <header class="repo-header">
         <div class="repo-path" aria-label="Imported repository">
@@ -201,10 +202,19 @@
         </div>
 
         <article id="panel-preview" class="markdown-body" role="tabpanel" aria-labelledby="tab-preview">
+          <div class="print-ats-header" aria-hidden="true">
+            <div class="print-ats-role">Mobile &amp; Full-Stack Web Developer (Flutter · Swift · TypeScript · React)</div>
+            <div class="print-ats-meta">
+              <span>Baku, Azerbaijan (Remote-ready)</span>
+              <span>·</span>
+              <span>tahmazov.ismayil@gmail.com</span>
+              <span>·</span>
+              <span>github.com/IsmayilOfficial</span>
+              <span>·</span>
+              <span>linkedin.com/in/ismayil-tahmazov-3bab17141</span>
+            </div>
+          </div>
           <h1 id="profile-title" aria-label="Ismayil Tahmazov"><span id="profile-title-text" class="profile-title-text">Ismayil Tahmazov</span><span id="profile-title-caret" class="profile-title-caret hidden" aria-hidden="true"></span></h1>
-          <p class="print-contact-line">
-            tahmazov.ismayil@gmail.com &middot; github.com/IsmayilOfficial &middot; linkedin.com/in/ismayil-tahmazov-3bab17141
-          </p>
 
           <div class="badges">
             <span id="github-badge-wrap" class="github-badge-wrap">
@@ -1962,63 +1972,169 @@
           </button>
         </div>
 
+        <div class="drawer-tabs" role="tablist" aria-label="Case study views">
+          <button
+            id="case-tab-overview"
+            class="drawer-tab"
+            type="button"
+            role="tab"
+            data-case-tab="overview"
+            aria-selected="true"
+            aria-controls="case-panel-overview"
+          >
+            Case Study
+          </button>
+          <button
+            id="case-tab-arch"
+            class="drawer-tab"
+            type="button"
+            role="tab"
+            data-case-tab="arch"
+            aria-selected="false"
+            aria-controls="case-panel-arch"
+          >
+            Architecture
+          </button>
+          <button
+            id="case-tab-readme"
+            class="drawer-tab"
+            type="button"
+            role="tab"
+            data-case-tab="readme"
+            aria-selected="false"
+            aria-controls="case-panel-readme"
+          >
+            README.md
+          </button>
+          <button
+            id="case-tab-preview"
+            class="drawer-tab hidden"
+            type="button"
+            role="tab"
+            data-case-tab="preview"
+            aria-selected="false"
+            aria-controls="case-panel-preview"
+          >
+            Live Preview
+          </button>
+        </div>
+
         <div class="drawer-body">
-          <div id="drawer-hero-wrap" class="drawer-hero-wrap hidden">
-            <img id="drawer-hero-img" class="drawer-hero-img" width="896" height="500" decoding="async" alt="" referrerpolicy="no-referrer" />
-          </div>
-          <div class="drawer-stats">
-            <div class="drawer-stat">
-              <span id="drawer-stat-stars" class="drawer-stat-value">—</span>
-              <span class="drawer-stat-label">Stars</span>
+          <div id="case-panel-overview" class="drawer-tab-panel" role="tabpanel" aria-labelledby="case-tab-overview">
+            <div id="drawer-hero-wrap" class="drawer-hero-wrap hidden">
+              <img id="drawer-hero-img" class="drawer-hero-img" width="896" height="500" decoding="async" alt="" referrerpolicy="no-referrer" />
             </div>
-            <div class="drawer-stat">
-              <span id="drawer-stat-forks" class="drawer-stat-value">—</span>
-              <span class="drawer-stat-label">Forks</span>
+            <div class="drawer-stats">
+              <div class="drawer-stat">
+                <span id="drawer-stat-stars" class="drawer-stat-value">—</span>
+                <span class="drawer-stat-label">Stars</span>
+              </div>
+              <div class="drawer-stat">
+                <span id="drawer-stat-forks" class="drawer-stat-value">—</span>
+                <span class="drawer-stat-label">Forks</span>
+              </div>
+              <div class="drawer-stat">
+                <span id="drawer-stat-updated" class="drawer-stat-value">—</span>
+                <span class="drawer-stat-label">Last Updated</span>
+              </div>
             </div>
-            <div class="drawer-stat">
-              <span id="drawer-stat-updated" class="drawer-stat-value">—</span>
-              <span class="drawer-stat-label">Last Updated</span>
+
+            <div class="drawer-section">
+              <h3>Overview</h3>
+              <p id="drawer-summary"></p>
+            </div>
+
+            <div class="drawer-section">
+              <h3>Problem</h3>
+              <p id="drawer-problem"></p>
+            </div>
+
+            <div class="drawer-section">
+              <h3>Solution</h3>
+              <p id="drawer-solution"></p>
+            </div>
+
+            <div class="drawer-section">
+              <h3>Key Highlights</h3>
+              <ul id="drawer-highlights" class="drawer-highlights"></ul>
+            </div>
+
+            <div class="drawer-section">
+              <h3>Tech Stack</h3>
+              <div id="drawer-tech-list" class="project-tech-list"></div>
+            </div>
+
+            <div id="drawer-commit-section" class="drawer-section hidden">
+              <h3>Latest Public Commit</h3>
+              <div class="drawer-commit-box">
+                <p id="drawer-commit-msg" class="drawer-commit-msg"></p>
+                <div class="drawer-commit-meta">
+                  <a
+                    id="drawer-commit-sha"
+                    class="activity-commit-sha"
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  ></a>
+                  <span id="drawer-commit-date"></span>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="drawer-section">
-            <h3>Overview</h3>
-            <p id="drawer-summary"></p>
+          <div id="case-panel-arch" class="drawer-tab-panel hidden" role="tabpanel" aria-labelledby="case-tab-arch">
+            <div class="drawer-section">
+              <h3 id="arch-flow-heading">System Data &amp; Interaction Flow</h3>
+              <div id="arch-flow-steps" class="arch-flow"></div>
+            </div>
+            <div class="drawer-section">
+              <h3 id="arch-layers-heading">Core Modules &amp; Responsibilities</h3>
+              <div id="arch-layers-grid" class="arch-layers"></div>
+            </div>
+            <div class="drawer-section">
+              <h3 id="arch-decisions-heading">Key Engineering Decisions</h3>
+              <ul id="arch-decisions-list" class="drawer-highlights"></ul>
+            </div>
           </div>
 
-          <div class="drawer-section">
-            <h3>Problem</h3>
-            <p id="drawer-problem"></p>
+          <div id="case-panel-readme" class="drawer-tab-panel hidden" role="tabpanel" aria-labelledby="case-tab-readme">
+            <div class="repo-readme-toolbar">
+              <div class="raw-mode-group" role="group" aria-label="Case study README display mode">
+                <button id="case-readme-mode-rendered" class="raw-mode-btn" type="button" aria-pressed="true">
+                  Rendered
+                </button>
+                <button id="case-readme-mode-raw" class="raw-mode-btn" type="button" aria-pressed="false">
+                  Raw Markdown
+                </button>
+              </div>
+              <button id="case-readme-copy" class="raw-action-btn" type="button">Copy Markdown</button>
+            </div>
+            <div id="case-readme-status" class="repo-readme-status hidden"></div>
+            <div id="case-readme-rendered" class="md-body"></div>
+            <pre id="case-readme-raw" class="raw-body repo-readme-raw hidden"></pre>
           </div>
 
-          <div class="drawer-section">
-            <h3>Solution</h3>
-            <p id="drawer-solution"></p>
-          </div>
-
-          <div class="drawer-section">
-            <h3>Key Highlights</h3>
-            <ul id="drawer-highlights" class="drawer-highlights"></ul>
-          </div>
-
-          <div class="drawer-section">
-            <h3>Tech Stack</h3>
-            <div id="drawer-tech-list" class="project-tech-list"></div>
-          </div>
-
-          <div id="drawer-commit-section" class="drawer-section hidden">
-            <h3>Latest Public Commit</h3>
-            <div class="drawer-commit-box">
-              <p id="drawer-commit-msg" class="drawer-commit-msg"></p>
-              <div class="drawer-commit-meta">
+          <div id="case-panel-preview" class="drawer-tab-panel hidden" role="tabpanel" aria-labelledby="case-tab-preview">
+            <div class="case-preview-bar">
+              <span id="case-preview-url-label" class="case-preview-url"></span>
+              <div class="case-preview-actions">
+                <button id="case-preview-load-btn" class="project-action project-action--primary" type="button">
+                  Load Interactive Preview
+                </button>
                 <a
-                  id="drawer-commit-sha"
-                  class="activity-commit-sha"
+                  id="case-preview-ext-link"
+                  class="project-action"
                   href="#"
                   target="_blank"
                   rel="noopener noreferrer"
-                ></a>
-                <span id="drawer-commit-date"></span>
+                >
+                  Open Fullscreen ↗
+                </a>
+              </div>
+            </div>
+            <div id="case-preview-frame-wrap" class="case-preview-frame-wrap">
+              <div id="case-preview-placeholder" class="case-preview-placeholder">
+                Click &ldquo;Load Interactive Preview&rdquo; to launch the live browser demo inline.
               </div>
             </div>
           </div>
@@ -2047,6 +2163,98 @@
             Copy Link
           </button>
           <button id="drawer-copy-url-btn" class="modal-btn" type="button">
+            Copy Repo URL
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div
+      id="repo-preview-drawer"
+      class="drawer-backdrop hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="repo-drawer-title"
+    >
+      <div class="drawer-panel drawer-panel--wide">
+        <div class="drawer-header">
+          <div class="drawer-title-wrap">
+            <div class="drawer-title-row">
+              <h2 id="repo-drawer-title" class="drawer-title">Repository</h2>
+              <span id="repo-drawer-lang" class="project-kind hidden"></span>
+              <span id="repo-drawer-fork" class="repo-item-fork hidden">Fork</span>
+            </div>
+            <p id="repo-drawer-desc" class="drawer-role"></p>
+          </div>
+          <button
+            id="repo-drawer-close"
+            class="modal-close"
+            type="button"
+            aria-label="Close repository preview drawer"
+          >
+            &times;
+          </button>
+        </div>
+
+        <div class="drawer-body">
+          <div id="repo-drawer-meta" class="drawer-stats drawer-stats--4">
+            <div class="drawer-stat">
+              <span id="repo-drawer-stars" class="drawer-stat-value">0</span>
+              <span id="repo-drawer-stars-lbl" class="drawer-stat-label">Stars</span>
+            </div>
+            <div class="drawer-stat">
+              <span id="repo-drawer-forks" class="drawer-stat-value">0</span>
+              <span id="repo-drawer-forks-lbl" class="drawer-stat-label">Forks</span>
+            </div>
+            <div class="drawer-stat">
+              <span id="repo-drawer-branch" class="drawer-stat-value">main</span>
+              <span id="repo-drawer-branch-lbl" class="drawer-stat-label">Branch</span>
+            </div>
+            <div class="drawer-stat">
+              <span id="repo-drawer-updated" class="drawer-stat-value">—</span>
+              <span id="repo-drawer-updated-lbl" class="drawer-stat-label">Last Updated</span>
+            </div>
+          </div>
+
+          <div id="repo-drawer-topics" class="repo-topics-row hidden"></div>
+
+          <div class="repo-readme-toolbar">
+            <div class="raw-mode-group" role="group" aria-label="Repository README display mode">
+              <button id="repo-readme-mode-rendered" class="raw-mode-btn" type="button" aria-pressed="true">
+                Rendered README
+              </button>
+              <button id="repo-readme-mode-raw" class="raw-mode-btn" type="button" aria-pressed="false">
+                Raw Markdown
+              </button>
+            </div>
+            <button id="repo-readme-copy" class="raw-action-btn" type="button">Copy Markdown</button>
+          </div>
+
+          <div id="repo-drawer-status" class="repo-readme-status hidden"></div>
+          <div id="repo-drawer-readme" class="md-body"></div>
+          <pre id="repo-drawer-readme-raw" class="raw-body repo-readme-raw hidden"></pre>
+        </div>
+
+        <div class="drawer-footer">
+          <a
+            id="repo-drawer-live"
+            class="project-action project-action--primary hidden"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Live Demo ↗
+          </a>
+          <a
+            id="repo-drawer-github"
+            class="project-action"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View on GitHub ↗
+          </a>
+          <button id="repo-drawer-copy-url" class="modal-btn" type="button">
             Copy Repo URL
           </button>
         </div>
@@ -2341,6 +2549,7 @@
       Offline mode — viewing cached portfolio data
     </div>
 
+    <script src="/assets/markdown-renderer.js" defer></script>
     <script src="/assets/app.js" defer></script>
     <script src="/assets/projects-chart.js" defer></script>
     <script src="/assets/repo-explorer.js" defer></script>

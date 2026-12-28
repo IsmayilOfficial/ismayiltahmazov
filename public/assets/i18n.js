@@ -168,6 +168,65 @@
         currentStreak: 'Current Streak',
         longestStreak: 'Longest Streak',
       },
+      skipLink: 'Skip to main content',
+      printAtsRole: 'Mobile & Full-Stack Web Developer (Flutter · Swift · TypeScript · React)',
+      ghTipLabels: ['Public repos', 'Total stars', 'Yearly commits', 'Current streak'],
+      ghTipActions: ['View stats', 'Browse repos', 'Profile ↗'],
+      liTipDesc: 'Mobile & Full-Stack Web Developer · 5+ yrs IT & Engineering (Flutter, Swift, React, TypeScript)',
+      liTipActions: ['Experience', 'Credentials', 'Profile ↗'],
+      gmTipTitle: 'Direct Contact',
+      gmTipPlace: 'Baku / Remote',
+      gmTipDesc: 'tahmazov.ismayil@gmail.com — Open to mobile, frontend, and full-stack opportunities.',
+      gmTipBtns: ['Message', 'QR Card', 'Copy Email'],
+      igTipDesc: 'Developer snapshots, mobile UI experiments, and day-to-day life in Baku.',
+      igTipAction: 'Open Instagram ↗',
+      repoInspectBtn: 'Inspect README',
+      repoAllLanguages: 'All languages',
+      repoCountSuffix: 'repositories',
+      repoShownTpl: '{shown} of {total} shown',
+      repoLoadingList: 'Loading repositories...',
+      repoEmpty: 'No repositories match your current search or language filter.',
+      repoSyncing: 'Syncing public repositories...',
+      repoLoadError: 'Unable to load repositories right now.',
+      repoSyncedLive: 'Synced live from GitHub',
+      repoSyncedProfile: 'Synced from public GitHub profile',
+      repoUpdatedPrefix: 'Updated',
+      repoForkBadge: 'Fork',
+      repoShowMoreTpl: 'Show {next} more ({remaining} remaining)',
+      repoDrawerStats: ['Stars', 'Forks', 'Branch', 'Last Updated'],
+      repoDrawerRendered: 'Rendered README',
+      repoDrawerRaw: 'Raw Markdown',
+      repoNoDesc: 'Public GitHub repository.',
+      repoNoReadme: 'No README.md found in this repository.',
+      repoLoadingReadme: 'Fetching README.md from GitHub...',
+      repoReadmeError: 'Could not fetch README.md right now. Open on GitHub to view files.',
+      caseTabs: { overview: 'Case Study', arch: 'Architecture', readme: 'README.md', preview: 'Live Preview' },
+      caseReadmeRendered: 'Rendered',
+      caseReadmeRaw: 'Raw Markdown',
+      casePreviewLoad: 'Load Interactive Preview',
+      casePreviewFull: 'Open Fullscreen ↗',
+      casePreviewPlaceholder: 'Click "Load Interactive Preview" to launch the live browser demo inline.',
+      archHeadings: ['System Data & Interaction Flow', 'Core Modules & Responsibilities', 'Key Engineering Decisions'],
+      projectArchitectures: null,
+      inboxUi: {
+        title: 'Contact Inbox',
+        setupTitle: 'Create Inbox Password',
+        setupHint: 'First-run setup: choose an 8+ character password to protect your contact inbox. It is hashed and stored securely on the server.',
+        setupInputPh: 'Choose admin password (8+ chars)',
+        setupSubmit: 'Save Password & Open Inbox',
+        loginTitle: 'Unlock Contact Inbox',
+        loginHint: 'Enter your inbox password or configured ADMIN_TOKEN to view and triage messages.',
+        loginInputPh: 'Admin password or token',
+        loginSubmit: 'Unlock Inbox',
+        filters: { all: 'All', new: 'New', read: 'Read', replied: 'Replied', archived: 'Archived' },
+        statuses: { new: 'New', read: 'Read', replied: 'Replied', archived: 'Archived' },
+        refresh: 'Refresh',
+        signOut: 'Sign Out',
+        reply: 'Reply via Email',
+        del: 'Delete',
+        emptyAll: 'No messages received yet.',
+        totalSuffix: 'total',
+      },
     },
     az: {
       bio: 'Veb tətbiqlərin yaradılmasında təcrübəyə malik mobil proqramçıyəm. Photoshop, Adobe XD, Figma, UI/UX, HTML, CSS, TypeScript, React Native, Node və React kimi texnologiyalarla işləmişəm, tam-stek veb təlimi keçmişəm; lakin məni ən çox Flutter və Swift ilə mobil tətbiq hazırlamaq ilhamlandırır. Layihələrimə nəzər yetirin!',
@@ -440,6 +499,144 @@
         currentStreak: 'Cari Seriya',
         longestStreak: 'Ən Uzun Seriya',
       },
+      skipLink: 'Əsas məzmuna keç',
+      printAtsRole: 'Mobil və Tam-Stek Veb Proqramçı (Flutter · Swift · TypeScript · React)',
+      ghTipLabels: ['Açıq repolar', 'Cəmi ulduz', 'İllik kommit', 'Cari seriya'],
+      ghTipActions: ['Statistika', 'Repozitoriyalar', 'Profil ↗'],
+      liTipDesc: 'Mobil və Tam-Stek Veb Proqramçı · 5+ il İT və Mühəndislik (Flutter, Swift, React, TypeScript)',
+      liTipActions: ['Təcrübə', 'Sertifikatlar', 'Profil ↗'],
+      gmTipTitle: 'Birbaşa əlaqə',
+      gmTipPlace: 'Bakı / Uzaqdan',
+      gmTipDesc: 'tahmazov.ismayil@gmail.com — Mobil, frontend və tam-stek layihələr üçün açıqam.',
+      gmTipBtns: ['Mesaj yaz', 'QR Kart', 'E-poçtu kopyala'],
+      igTipDesc: 'Proqramlaşdırma qeydləri, mobil UI eksperimentləri və Bakıdan gündəlik anlar.',
+      igTipAction: 'Instagram-ı aç ↗',
+      repoInspectBtn: 'README-yə bax',
+      repoAllLanguages: 'Bütün dillər',
+      repoCountSuffix: 'repozitoriya',
+      repoShownTpl: '{total} repodan {shown} göstərilir',
+      repoLoadingList: 'Repozitoriyalar yüklənir...',
+      repoEmpty: 'Axtarış və ya dil filtrinə uyğun repozitoriya tapılmadı.',
+      repoSyncing: 'Açıq repozitoriyalar sinxronlaşdırılır...',
+      repoLoadError: 'Repozitoriyaları hazırda yükləmək mümkün olmadı.',
+      repoSyncedLive: 'GitHub-dan canlı sinxronlaşdırıldı',
+      repoSyncedProfile: 'Açıq GitHub profilindən sinxronlaşdırıldı',
+      repoUpdatedPrefix: 'Yeniləndi',
+      repoForkBadge: 'Fork',
+      repoShowMoreTpl: 'Daha {next} göstər ({remaining} qalıb)',
+      repoDrawerStats: ['Ulduzlar', 'Forklar', 'Branch', 'Son yenilənmə'],
+      repoDrawerRendered: 'Formatlı README',
+      repoDrawerRaw: 'Raw Markdown',
+      repoNoDesc: 'Açıq GitHub repozitoriyası.',
+      repoNoReadme: 'Bu repozitoriyada README.md tapılmadı.',
+      repoLoadingReadme: 'GitHub-dan README.md yüklənir...',
+      repoReadmeError: 'README.md hazırda yüklənmədi. Fayllara GitHub-da baxın.',
+      caseTabs: { overview: 'Layihə icmalı', arch: 'Arxitektura', readme: 'README.md', preview: 'Canlı önizləmə' },
+      caseReadmeRendered: 'Formatlı',
+      caseReadmeRaw: 'Raw Markdown',
+      casePreviewLoad: 'İnteraktiv önizləməni yüklə',
+      casePreviewFull: 'Tam ekranda aç ↗',
+      casePreviewPlaceholder: 'Canlı brauzer demosunu açmaq üçün «İnteraktiv önizləməni yüklə» düyməsini sıxın.',
+      archHeadings: ['Sistem məlumat və qarşılıqlı axını', 'Əsas modullar və məsuliyyətlər', 'Əsas mühəndislik qərarları'],
+      projectArchitectures: {
+        'ISIPlay-iOS': {
+          flow: ['Toxunuş / Klik daxiletməsi', 'Springboard tətbiq marşrutu', 'İnteraktiv tətbiq çərçivəsi', 'Animasiyalı Dok və Vəziyyət'],
+          layers: [
+            { title: 'Örtük və Əsas Ekran', desc: 'iOS əsas ekran nisbətlərini, status paneli saatını və ikon şəbəkəsini əks etdirir.' },
+            { title: 'Tətbiq Yaşam Dövrü', desc: 'Simulyasiya olunmuş tətbiqlərin açılışı, dəyişdirilməsi və bağlanması keçidlərini idarə edir.' },
+            { title: 'CSS Hərəkət Qatı', desc: 'Asılılıqsız keçidlər mobil və masaüstü brauzerlərdə 60fps axıcılıq saxlayır.' },
+            { title: 'GitHub Pages Yayımı', desc: 'Xcode olmadan rekruterlərin dərhal sınaqdan keçirməsi üçün yüngül statik paket.' },
+          ],
+          decisions: [
+            'Soyuq yüklənməni minimal saxlamaq üçün təmiz JS/CSS istifadə edilib.',
+            'Hər mini-tətbiq fokus və geri naviqasiya üçün ayrı DOM konteynerlərində izolyasiya edilib.',
+          ],
+        },
+        'SwiftUI-Weather': {
+          flow: ['Proqnoz Məlumat Modeli', 'Mövzu Vəziyyəti (Gündüz/Gecə)', 'Kompozit Hava Görünüşləri', 'SF Symbols və Qradiyentlər'],
+          layers: [
+            { title: 'Proqnoz Vəziyyət Anbarı', desc: 'Temperatur göstəricilərini, çoxgünlük blokları və gündüz/gecə rejimini saxlayır.' },
+            { title: 'Deklarativ Görünüş Ağacı', desc: 'Əsas hava blokunu, gündəlik sətirləri və başlıq hissəsini təkrar istifadə olunan SwiftUI strukturuna ayırır.' },
+            { title: 'Adaptiv SF Symbols', desc: 'Hava şəraitinə sinxron reaksiya verən çoxrəngli SF Symbols və səma qradiyentləri.' },
+            { title: 'Xcode Önizləmə Sınağı', desc: 'Kompakt və böyük iPhone ekranlarında oxunaqlılığı yoxlayan önizləmə provayderləri.' },
+          ],
+          decisions: [
+            'SwiftUI müqayisəsini sürətli saxlamaq üçün dəyişməz dəyər tiplərindən (struct) istifadə edilib.',
+            'Gecə rejiminə ani keçid üçün səma qradiyentləri tək vəziyyət bağlamasında qruplaşdırılıb.',
+          ],
+        },
+        simpleFlutterExamApp: {
+          flow: ['Sual Bankı Modeli', 'Test Vəziyyət İdarəçisi', 'Material Sual Kartı', 'Ani Nəticə Xülasəsi'],
+          layers: [
+            { title: 'Tipləşdirilmiş Sual Sxemi', desc: 'Sual mətni, cavab variantları və düzgün cavab indeksini saxlayan Dart modelləri.' },
+            { title: 'Vəziyyət İrəliləyiş Axını', desc: 'Sual indeksini, cavab kilidlənməsini və bal hesablanmasını təmiz idarə edir.' },
+            { title: 'Material UI Vidcetləri', desc: 'Tək əllə istifadə üçün tənzimlənmiş düymə məsafələri və aydın vizual hallar.' },
+            { title: 'Kross-Platforma Yığımı', desc: 'Tək Flutter kod bazasından Android APK və mobil hədəflərə kompilyasiya.' },
+          ],
+          decisions: [
+            'Bal qaydalarını asan genişləndirmək üçün test məntiqi təqdimat vidcetlərindən ayrılıb.',
+            'Sürətli hazırlıq sessiyaları üçün yüksək kontrastlı cavab düymələrinə üstünlük verilib.',
+          ],
+        },
+        'Nigar-headhunter': {
+          flow: ['Profil və CV Daxiletməsi', 'AI Sorğu və Təhlilçi', 'ATS CV Qurucusu', 'Müsahibə Məşqçisi'],
+          layers: [
+            { title: 'Strukturlaşdırılmış Forma', desc: 'TypeScript sxemləri iş təcrübəsini, bacarıqları və hədəf vakansiya tələblərini doğrulayır.' },
+            { title: 'LLM Orkestrasiya Qatı', desc: 'Rola uyğun maddələr, uyğunluq xalı və müsahibə sualları yaradır.' },
+            { title: 'ATS Sənəd Formatlayıcısı', desc: 'Avtomatik işəgötürən sistemləri (ATS) üçün tək sütunlu təmiz CV strukturu çıxarır.' },
+            { title: 'React İstemci Örtüyü', desc: 'İxracdan öncə canlı önizləməli addım-addım redaktə interfeysi.' },
+          ],
+          decisions: [
+            'Generasiya olunan bölmələrdə sahə itməsinin qarşısını almaq üçün sərt TypeScript tipləri tətbiq edilib.',
+            'Faktiki dəqiqliyi qorumaq üçün AI təklifləri istifadəçi təsdiqi mərhələsi ilə birləşdirilib.',
+          ],
+        },
+        KinoVault: {
+          flow: ['Kataloq API / Məlumat', 'Janr və Axtarış Filtri', 'Responsiv Afişa Şəbəkəsi', 'Film Detal Səhifəsi'],
+          layers: [
+            { title: 'Media Kataloq Mühərriki', desc: 'Janrları, buraxılış məlumatlarını və axtarış sorğularını cəld indeksləyir.' },
+            { title: 'Afişa Yönümlü Şəbəkə', desc: 'Mobil ekranlardan geniş monitorlara qədər kart nisbətlərini balanslı saxlayır.' },
+            { title: 'Detal Təqdimatçısı', desc: 'Sinopsis, reytinq siqnalları və janr teqlərini səliqəli göstərir.' },
+            { title: 'TypeScript UI Məntiqi', desc: 'Aydın filtrləmə və marşrutlama köməkçiləri ilə modul struktur.' },
+          ],
+          decisions: [
+            'Sürətli vizual axtarış üçün kart çərçivələri minimal saxlanılıb.',
+            'UI komponentlərini məlumat mənbəyindən ayırmaq üçün tipləşdirilmiş adapterlər qurulub.',
+          ],
+        },
+        FMdataA: {
+          flow: ['CSV / Excel Yükləmə', 'Brauzer Cədvəl Təhlili', 'Çarpaz Filtr Mühərriki', 'Qrafik və Xülasələr'],
+          layers: [
+            { title: 'Fayl Qəbul Boru Kəməri', desc: 'Cədvəl sətirlərini brauzerdə emal edir, sütun tiplərini (rəqəm, tarix, kateqoriya) tanıyır.' },
+            { title: 'Çarpaz Filtr Mühərriki', desc: 'Qrafik seçimlərini real vaxtda KPI kartlarına və digər diaqramlara ötürür.' },
+            { title: 'Avtomatik Analitika Qaydaları', desc: 'Yükləmədən dərhal sonra cəmləri, kənar göstəriciləri və paylanmanı hesablayır.' },
+            { title: 'Responsiv BI Lövhəsi', desc: 'Hər hansı quraşdırma olmadan sürətli cədvəl təhlili üçün təmiz TypeScript paneli.' },
+          ],
+          decisions: [
+            'Sıfır gecikmə və məlumat məxfiliyi üçün emal tam brauzer daxilində aparılıb.',
+            'Müxtəlif CSV formatlarında dəqiq hesablama üçün sütun tiplərinin avtomatik tanınması əlavə edilib.',
+          ],
+        },
+      },
+      inboxUi: {
+        title: 'Əlaqə Gələnlər Qutusu',
+        setupTitle: 'Gələnlər Şifrəsi Yaradın',
+        setupHint: 'İlk quraşdırma: əlaqə mesajlarını qorumaq üçün 8+ simvollu şifrə seçin. Serverdə təhlükəsiz şəkildə heşlənir.',
+        setupInputPh: 'Admin şifrəsi seçin (8+ simvol)',
+        setupSubmit: 'Şifrəni saxla və qutunu aç',
+        loginTitle: 'Gələnlər Qutusunu Aç',
+        loginHint: 'Mesajlara baxmaq və idarə etmək üçün şifrənizi və ya ADMIN_TOKEN daxil edin.',
+        loginInputPh: 'Admin şifrəsi və ya token',
+        loginSubmit: 'Qutunu aç',
+        filters: { all: 'Hamısı', new: 'Yeni', read: 'Oxunub', replied: 'Cavablanıb', archived: 'Arxiv' },
+        statuses: { new: 'Yeni', read: 'Oxunub', replied: 'Cavablanıb', archived: 'Arxiv' },
+        refresh: 'Yenilə',
+        signOut: 'Çıxış',
+        reply: 'E-poçtla cavabla',
+        del: 'Sil',
+        emptyAll: 'Hələ heç bir mesaj yoxdur.',
+        totalSuffix: 'cəmi',
+      },
     },
     ru: {
       bio: 'Я мобильный разработчик с опытом создания веб-приложений. Работал с Photoshop, Adobe XD, Figma, UI/UX, HTML, CSS, TypeScript, React Native, Node и React, прошёл специализированное обучение full-stack веб-разработке, но больше всего меня вдохновляет мобильная разработка на Flutter и Swift. Посмотрите мои проекты!',
@@ -711,6 +908,144 @@
         contribs: 'Контрибуции',
         currentStreak: 'Текущая серия',
         longestStreak: 'Рекордная серия',
+      },
+      skipLink: 'Перейти к основному содержанию',
+      printAtsRole: 'Мобильный и Full-Stack веб-разработчик (Flutter · Swift · TypeScript · React)',
+      ghTipLabels: ['Репозитории', 'Всего звёзд', 'Коммиты за год', 'Текущая серия'],
+      ghTipActions: ['Статистика', 'Репозитории', 'Профиль ↗'],
+      liTipDesc: 'Мобильный и Full-Stack веб-разработчик · 5+ лет в ИТ и разработке (Flutter, Swift, React, TypeScript)',
+      liTipActions: ['Опыт', 'Сертификаты', 'Профиль ↗'],
+      gmTipTitle: 'Прямая связь',
+      gmTipPlace: 'Баку / Удалённо',
+      gmTipDesc: 'tahmazov.ismayil@gmail.com — Открыт к предложениям по мобильной и full-stack разработке.',
+      gmTipBtns: ['Написать', 'QR-код', 'Копировать email'],
+      igTipDesc: 'Заметки разработчика, UI-эксперименты и будни в Баку.',
+      igTipAction: 'Открыть Instagram ↗',
+      repoInspectBtn: 'Открыть README',
+      repoAllLanguages: 'Все языки',
+      repoCountSuffix: 'репозиториев',
+      repoShownTpl: 'Показано {shown} из {total}',
+      repoLoadingList: 'Загрузка репозиториев...',
+      repoEmpty: 'Репозитории по вашему запросу не найдены.',
+      repoSyncing: 'Синхронизация публичных репозиториев...',
+      repoLoadError: 'Не удалось загрузить репозитории.',
+      repoSyncedLive: 'Синхронизировано с GitHub',
+      repoSyncedProfile: 'Загружено из публичного профиля GitHub',
+      repoUpdatedPrefix: 'Обновлён',
+      repoForkBadge: 'Форк',
+      repoShowMoreTpl: 'Показать ещё {next} (осталось {remaining})',
+      repoDrawerStats: ['Звёзды', 'Форки', 'Ветка', 'Обновлён'],
+      repoDrawerRendered: 'Форматированный README',
+      repoDrawerRaw: 'Raw Markdown',
+      repoNoDesc: 'Публичный репозиторий GitHub.',
+      repoNoReadme: 'Файл README.md не найден в этом репозитории.',
+      repoLoadingReadme: 'Загрузка README.md из GitHub...',
+      repoReadmeError: 'Не удалось загрузить README.md. Откройте репозиторий на GitHub.',
+      caseTabs: { overview: 'Кейс', arch: 'Архитектура', readme: 'README.md', preview: 'Живой превью' },
+      caseReadmeRendered: 'Форматированный',
+      caseReadmeRaw: 'Raw Markdown',
+      casePreviewLoad: 'Запустить интерактивный просмотр',
+      casePreviewFull: 'На весь экран ↗',
+      casePreviewPlaceholder: 'Нажмите «Запустить интерактивный просмотр», чтобы открыть живое демо.',
+      archHeadings: ['Поток данных и взаимодействия', 'Основные модули и зоны ответственности', 'Ключевые инженерные решения'],
+      projectArchitectures: {
+        'ISIPlay-iOS': {
+          flow: ['Сенсорный / клик ввод', 'Роутер приложений Springboard', 'Фрейм приложения', 'Анимация дока и состояния'],
+          layers: [
+            { title: 'Оболочка и рабочий стол', desc: 'Воспроизводит пропорции экрана iOS, строку состояния и адаптивную сетку иконок.' },
+            { title: 'Жизненный цикл приложений', desc: 'Управляет запуском, переключением и закрытием мини-приложений с плавным масштабированием.' },
+            { title: 'Слой CSS-анимаций', desc: 'Переходы без зависимостей с плавностью 60fps на мобильных и десктопных браузерах.' },
+            { title: 'Публикация GitHub Pages', desc: 'Лёгкий статический пакет для мгновенного тестирования рекрутерами без Xcode.' },
+          ],
+          decisions: [
+            'Минимальный стек без сторонних библиотек для моментальной холодной загрузки.',
+            'Изолированные DOM-контейнеры для каждого экрана с предсказуемой навигацией назад.',
+          ],
+        },
+        'SwiftUI-Weather': {
+          flow: ['Модель прогноза', 'Состояние темы (День/Ночь)', 'Композитные карточки SwiftUI', 'SF Symbols и градиенты'],
+          layers: [
+            { title: 'Хранилище состояния прогноза', desc: 'Управляет температурой, прогнозом по дням и переключателем дневной/ночной темы.' },
+            { title: 'Декларативное дерево View', desc: 'Делит главный экран, строки дней и заголовок на переиспользуемые структуры SwiftUI.' },
+            { title: 'Адаптивные SF Symbols', desc: 'Многоцветные иконки Apple SF Symbols и градиенты неба, синхронизированные со временем суток.' },
+            { title: 'Превью в Xcode', desc: 'Конфигурации PreviewProvider проверяют вёрстку на компактных и больших экранах iPhone.' },
+          ],
+          decisions: [
+            'Неизменяемые value-типы для строк прогноза ускоряют перерисовку дерева SwiftUI.',
+            'Стоп-цвета градиентов объединены в единое состояние для мгновенного переключения темы.',
+          ],
+        },
+        simpleFlutterExamApp: {
+          flow: ['Модель банка вопросов', 'Контроллер состояния квиза', 'Карточка Material', 'Мгновенный итог теста'],
+          layers: [
+            { title: 'Типизированная схема вопросов', desc: 'Неизменяемые Dart-модели для текста вопроса, вариантов и индекса верного ответа.' },
+            { title: 'Поток прогресса и баллов', desc: 'Контролирует индекс вопроса, блокировку выбора и подсчёт результата с чистым сбросом.' },
+            { title: 'Виджеты Material UI', desc: 'Крупные кнопки и контрастные состояния для комфортного прохождения на смартфоне.' },
+            { title: 'Кроссплатформенная сборка', desc: 'Единая кодовая база Flutter для сборки под Android APK и мобильные платформы.' },
+          ],
+          decisions: [
+            'Логика подсчёта баллов отделена от виджетов отображения для простого расширения.',
+            'Приоритет отдан высокой контрастности статусов правильного и ошибочного ответа.',
+          ],
+        },
+        'Nigar-headhunter': {
+          flow: ['Профиль и ввод резюме', 'ИИ-промпт и парсер', 'Конструктор ATS-резюме', 'Тренер собеседований'],
+          layers: [
+            { title: 'Структурированная форма', desc: 'Схемы TypeScript валидируют опыт работы, навыки и требования целевой вакансии.' },
+            { title: 'Слой оркестрации LLM', desc: 'Формирует релевантные достижения, оценку соответствия и вопросы к интервью.' },
+            { title: 'ATS-форматирование документа', desc: 'Генерирует одноколоночную структуру резюме, корректно читаемую системами ATS.' },
+            { title: 'Клиентская оболочка React', desc: 'Пошаговый редактор с мгновенным предпросмотром перед экспортом.' },
+          ],
+          decisions: [
+            'Строгая типизация TypeScript гарантирует сохранность всех полей при генерации ИИ.',
+            'Рекомендации ИИ сопровождаются этапом ручной проверки для достоверности фактов.',
+          ],
+        },
+        KinoVault: {
+          flow: ['Данные каталога', 'Фильтр по жанрам и поиску', 'Сетка постеров', 'Карточка фильма'],
+          layers: [
+            { title: 'Движок медиакаталога', desc: 'Мгновенная фильтрация по жанрам, годам и поисковым запросам на клиенте.' },
+            { title: 'Адаптивная сетка постеров', desc: 'Сохраняет ровные пропорции карточек от экранов смартфонов до широких мониторов.' },
+            { title: 'Представление деталей', desc: 'Аккуратно отображает описание, рейтинги и теги жанров без визуального шума.' },
+            { title: 'Логика на TypeScript', desc: 'Модульные адаптеры для удобной смены источника данных.' },
+          ],
+          decisions: [
+            'Минимум лишних элементов в карточках для быстрого визуального поиска по постерам.',
+            'Типизированные адаптеры изолируют интерфейс от изменений формата метаданных.',
+          ],
+        },
+        FMdataA: {
+          flow: ['Импорт CSV / Excel', 'Парсер таблиц в браузере', 'Движок кросс-фильтрации', 'Графики и автосводки'],
+          layers: [
+            { title: 'Конвейер загрузки файлов', desc: 'Разбирает таблицы на клиенте, определяет числовые, временные и категориальные столбцы.' },
+            { title: 'Движок кросс-фильтрации', desc: 'Синхронизирует клики по графикам с KPI-карточками и таблицами в реальном времени.' },
+            { title: 'Автоматические инсайты', desc: 'Рассчитывает суммы, выбросы и распределения сразу после импорта файла.' },
+            { title: 'Адаптивный BI-холст', desc: 'Лёгкая панель на TypeScript для анализа таблиц прямо в браузере без настройки.' },
+          ],
+          decisions: [
+            'Обработка данных выполняется локально в браузере для приватности и нулевой задержки.',
+            'Автоопределение типов столбцов защищает агрегации при работе с неровными CSV.',
+          ],
+        },
+      },
+      inboxUi: {
+        title: 'Входящие сообщения',
+        setupTitle: 'Создайте пароль к входящим',
+        setupHint: 'Первый запуск: задайте пароль от 8 символов для защиты входящих сообщений. Он безопасно хешируется на сервере.',
+        setupInputPh: 'Пароль администратора (8+ симв.)',
+        setupSubmit: 'Сохранить пароль и открыть',
+        loginTitle: 'Открыть входящие',
+        loginHint: 'Введите пароль администратора или ADMIN_TOKEN для просмотра и разбора обращений.',
+        loginInputPh: 'Пароль или токен',
+        loginSubmit: 'Войти',
+        filters: { all: 'Все', new: 'Новые', read: 'Прочитано', replied: 'Отвечено', archived: 'Архив' },
+        statuses: { new: 'Новое', read: 'Прочитано', replied: 'Отвечено', archived: 'Архив' },
+        refresh: 'Обновить',
+        signOut: 'Выйти',
+        reply: 'Ответить по email',
+        del: 'Удалить',
+        emptyAll: 'Сообщений пока нет.',
+        totalSuffix: 'всего',
       },
     },
   };
@@ -1045,15 +1380,93 @@
       if (span) span.textContent = t.repoRefresh;
     }
 
-    // Case-study drawer headings & buttons
-    const dStatLabels = document.querySelectorAll('#case-study-drawer .drawer-stat-label');
+    // Case-study drawer headings, tabs & buttons
+    const dStatLabels = document.querySelectorAll('#case-panel-overview .drawer-stat-label');
     dStatLabels.forEach((el, idx) => {
       if (t.drawerStats[idx]) el.textContent = t.drawerStats[idx];
     });
-    const dSections = document.querySelectorAll('#case-study-drawer .drawer-section > h3');
+    const dSections = document.querySelectorAll('#case-panel-overview .drawer-section > h3');
     dSections.forEach((el, idx) => {
       if (t.drawerSections[idx]) el.textContent = t.drawerSections[idx];
     });
+    const cTabOv = document.getElementById('case-tab-overview');
+    if (cTabOv) cTabOv.textContent = t.caseTabs.overview;
+    const cTabArch = document.getElementById('case-tab-arch');
+    if (cTabArch) cTabArch.textContent = t.caseTabs.arch;
+    const cTabReadme = document.getElementById('case-tab-readme');
+    if (cTabReadme) cTabReadme.textContent = t.caseTabs.readme;
+    const cTabPreview = document.getElementById('case-tab-preview');
+    if (cTabPreview) cTabPreview.textContent = t.caseTabs.preview;
+    const cRmRend = document.getElementById('case-readme-mode-rendered');
+    if (cRmRend) cRmRend.textContent = t.caseReadmeRendered;
+    const cRmRaw = document.getElementById('case-readme-mode-raw');
+    if (cRmRaw) cRmRaw.textContent = t.caseReadmeRaw;
+    const cRmCopy = document.getElementById('case-readme-copy');
+    if (cRmCopy) {
+      cRmCopy.textContent = t.rawCopy;
+      cRmCopy.dataset.defaultLabel = t.rawCopy;
+      cRmCopy.dataset.copiedLabel = t.copied;
+    }
+    const cPrevLoad = document.getElementById('case-preview-load-btn');
+    if (cPrevLoad) cPrevLoad.textContent = t.casePreviewLoad;
+    const cPrevFull = document.getElementById('case-preview-ext-link');
+    if (cPrevFull) cPrevFull.textContent = t.casePreviewFull;
+    const cPrevPh = document.getElementById('case-preview-placeholder');
+    if (cPrevPh) cPrevPh.textContent = t.casePreviewPlaceholder;
+
+    // Skip link, ATS Print role & Badge Hovercards
+    const skipLinkEl = document.getElementById('skip-to-content');
+    if (skipLinkEl) skipLinkEl.textContent = t.skipLink;
+    const atsRoleEl = document.querySelector('.print-ats-role');
+    if (atsRoleEl) atsRoleEl.textContent = t.printAtsRole;
+
+    document.querySelectorAll('#github-badge-tooltip .gh-tip-label').forEach((el, idx) => {
+      if (t.ghTipLabels[idx]) el.textContent = t.ghTipLabels[idx];
+    });
+    document.querySelectorAll('#github-badge-tooltip .gh-tip-link').forEach((el, idx) => {
+      if (t.ghTipActions[idx]) el.textContent = t.ghTipActions[idx];
+    });
+
+    const liDesc = document.querySelector('#linkedin-badge-tooltip .badge-tip-desc');
+    if (liDesc) liDesc.textContent = t.liTipDesc;
+    document.querySelectorAll('#linkedin-badge-tooltip .gh-tip-link').forEach((el, idx) => {
+      if (t.liTipActions[idx]) el.textContent = t.liTipActions[idx];
+    });
+
+    const gmTitle = document.querySelector('#gmail-badge-tooltip .gh-tip-user span');
+    if (gmTitle) gmTitle.textContent = t.gmTipTitle;
+    const gmPlace = document.querySelector('#gmail-badge-tooltip .gh-tip-lang');
+    if (gmPlace) gmPlace.textContent = t.gmTipPlace;
+    const gmDesc = document.querySelector('#gmail-badge-tooltip .badge-tip-desc');
+    if (gmDesc) gmDesc.textContent = t.gmTipDesc;
+    const gmCompose = document.getElementById('gmail-tip-compose');
+    if (gmCompose) gmCompose.textContent = t.gmTipBtns[0];
+    const gmQr = document.getElementById('gmail-tip-qr');
+    if (gmQr) gmQr.textContent = t.gmTipBtns[1];
+    const gmCopy = document.getElementById('gmail-tip-copy');
+    if (gmCopy) {
+      gmCopy.textContent = t.gmTipBtns[2];
+      gmCopy.dataset.defaultLabel = t.gmTipBtns[2];
+      gmCopy.dataset.copiedLabel = t.copied;
+    }
+
+    const igDesc = document.querySelector('#instagram-badge-tooltip .badge-tip-desc');
+    if (igDesc) igDesc.textContent = t.igTipDesc;
+    const igAction = document.querySelector('#instagram-badge-tooltip .gh-tip-link');
+    if (igAction) igAction.textContent = t.igTipAction;
+
+    // Inbox modal static controls
+    const inboxModalTitle = document.getElementById('inbox-modal-title');
+    if (inboxModalTitle) inboxModalTitle.textContent = t.inboxUi.title;
+    document.querySelectorAll('.inbox-status-filter').forEach((b) => {
+      const k = b.dataset.inboxFilter || 'all';
+      if (t.inboxUi.filters[k]) b.textContent = t.inboxUi.filters[k];
+    });
+    const inboxRefreshBtn = document.getElementById('inbox-refresh-btn');
+    if (inboxRefreshBtn) inboxRefreshBtn.textContent = t.inboxUi.refresh;
+    const inboxLogoutBtn = document.getElementById('inbox-logout-btn');
+    if (inboxLogoutBtn) inboxLogoutBtn.textContent = t.inboxUi.signOut;
+
     const dLive = document.getElementById('drawer-live-link');
     if (dLive) dLive.textContent = t.drawerBtns.live;
     const dRepo = document.getElementById('drawer-repo-link');
@@ -1107,6 +1520,12 @@
   window.__portfolioI18n = {
     getLang: () => currentLang,
     getLabel: (key) => (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || '',
+    getProjectArchitecture: (projectId) => {
+      const dict = I18N[currentLang] || I18N.en;
+      return dict.projectArchitectures && dict.projectArchitectures[projectId]
+        ? dict.projectArchitectures[projectId]
+        : null;
+    },
     getLocalizedProject: (project) => {
       if (!project) return project;
       const dict = I18N[currentLang] || I18N.en;

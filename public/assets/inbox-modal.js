@@ -50,7 +50,13 @@
     }
   }
 
+  function getInboxUi() {
+    const ui = window.__portfolioI18n?.getLabel?.('inboxUi');
+    return ui && typeof ui === 'object' ? ui : null;
+  }
+
   function showAuthScreen(mode, message) {
+    const ui = getInboxUi();
     adminMode = mode;
     if (authView) authView.classList.remove('hidden');
     if (listView) listView.classList.add('hidden');
@@ -59,26 +65,29 @@
       authError.classList.toggle('hidden', !message);
     }
     if (mode === 'setup') {
-      if (authTitle) authTitle.textContent = 'Create Inbox Password';
+      if (authTitle) authTitle.textContent = ui?.setupTitle || 'Create Inbox Password';
       if (setupHint) {
         setupHint.textContent =
+          ui?.setupHint ||
           'First-run setup: choose an 8+ character password to protect your contact inbox. It is hashed and stored securely on the server.';
       }
-      if (authInput) authInput.placeholder = 'Choose admin password (8+ chars)';
-      if (authSubmit) authSubmit.textContent = 'Save Password & Open Inbox';
+      if (authInput) authInput.placeholder = ui?.setupInputPh || 'Choose admin password (8+ chars)';
+      if (authSubmit) authSubmit.textContent = ui?.setupSubmit || 'Save Password & Open Inbox';
     } else {
-      if (authTitle) authTitle.textContent = 'Unlock Contact Inbox';
+      if (authTitle) authTitle.textContent = ui?.loginTitle || 'Unlock Contact Inbox';
       if (setupHint) {
         setupHint.textContent =
+          ui?.loginHint ||
           'Enter your inbox password or configured ADMIN_TOKEN to view and triage messages.';
       }
-      if (authInput) authInput.placeholder = 'Admin password or token';
-      if (authSubmit) authSubmit.textContent = 'Unlock Inbox';
+      if (authInput) authInput.placeholder = ui?.loginInputPh || 'Admin password or token';
+      if (authSubmit) authSubmit.textContent = ui?.loginSubmit || 'Unlock Inbox';
     }
   }
 
   function renderMessages() {
     if (!listContainer) return;
+    const ui = getInboxUi();
     listContainer.innerHTML = '';
 
     const filtered = messages.filter((m) =>
@@ -88,8 +97,8 @@
     if (countEl) {
       countEl.textContent =
         filtered.length === messages.length
-          ? `${messages.length} total`
-          : `${filtered.length} of ${messages.length}`;
+          ? `${messages.length} ${ui?.totalSuffix || 'total'}`
+          : `${filtered.length} / ${messages.length}`;
     }
 
     if (filtered.length === 0) {
@@ -97,11 +106,13 @@
       empty.className = 'inbox-empty';
       empty.textContent =
         messages.length === 0
-          ? 'No messages received yet.'
+          ? ui?.emptyAll || 'No messages received yet.'
           : `No ${activeFilter} messages.`;
       listContainer.appendChild(empty);
       return;
     }
+
+    const statusLabels = ui?.statuses || { new: 'New', read: 'Read', replied: 'Replied', archived: 'Archived' };
 
     filtered.forEach((msg) => {
       const card = document.createElement('article');
@@ -121,9 +132,10 @@
       titleWrap.appendChild(subj);
       titleWrap.appendChild(sender);
 
+      const statusKey = msg.status || 'new';
       const statusLabel = document.createElement('span');
       statusLabel.className = 'inbox-msg-status';
-      statusLabel.textContent = (msg.status || 'new').toUpperCase();
+      statusLabel.textContent = (statusLabels[statusKey] || statusKey).toUpperCase();
 
       head.appendChild(titleWrap);
       head.appendChild(statusLabel);
@@ -140,16 +152,11 @@
       const statusSelect = document.createElement('select');
       statusSelect.className = 'inbox-select';
       statusSelect.setAttribute('aria-label', `Status for ${msg.subject || 'message'}`);
-      [
-        ['new', 'New'],
-        ['read', 'Read'],
-        ['replied', 'Replied'],
-        ['archived', 'Archived'],
-      ].forEach(([val, lbl]) => {
+      ['new', 'read', 'replied', 'archived'].forEach((val) => {
         const opt = document.createElement('option');
         opt.value = val;
-        opt.textContent = lbl;
-        if ((msg.status || 'new') === val) opt.selected = true;
+        opt.textContent = statusLabels[val] || val;
+        if (statusKey === val) opt.selected = true;
         statusSelect.appendChild(opt);
       });
       statusSelect.addEventListener('change', () => {
@@ -159,12 +166,12 @@
       const replyLink = document.createElement('a');
       replyLink.className = 'inbox-btn';
       replyLink.href = `mailto:${encodeURIComponent(msg.email)}?subject=${encodeURIComponent(`Re: ${msg.subject || 'Portfolio Inquiry'}`)}`;
-      replyLink.textContent = 'Reply via Email';
+      replyLink.textContent = ui?.reply || 'Reply via Email';
 
       const delBtn = document.createElement('button');
       delBtn.type = 'button';
       delBtn.className = 'inbox-btn inbox-btn--danger';
-      delBtn.textContent = 'Delete';
+      delBtn.textContent = ui?.del || 'Delete';
       delBtn.addEventListener('click', () => deleteMessage(msg.id));
 
       controls.appendChild(statusSelect);
@@ -327,4 +334,14 @@
       showAuthScreen('login');
     });
   }
+
+  window.addEventListener('portfolio:lang-change', () => {
+    if (!modal.classList.contains('hidden')) {
+      if (authView && !authView.classList.contains('hidden')) {
+        showAuthScreen(adminMode);
+      } else if (listView && !listView.classList.contains('hidden')) {
+        renderMessages();
+      }
+    }
+  });
 })();

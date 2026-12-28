@@ -35,7 +35,7 @@ const TECH_COLORS_DARK = {
   CSS: '#a371f7',
   Swift: '#ff7b72',
   SwiftUI: '#79c0ff',
-  iOS: '#8b949e',
+  iOS: '#9ba4ae',
   Flutter: '#56d4dd',
   Dart: '#388bfd',
   Android: '#3fb950',
@@ -43,15 +43,73 @@ const TECH_COLORS_DARK = {
   'AI / LLM': '#d2a8ff',
 };
 
-const CATEGORY_LABELS = {
-  mobile: 'Mobile',
-  web: 'Web',
+const CHART_I18N = {
+  en: {
+    title: 'Portfolio Breakdown',
+    shownTpl: '{matched} of {total} shown',
+    projectOne: 'project',
+    projectMany: 'projects',
+    categoryOne: 'category',
+    categoryMany: 'categories',
+    technologiesLabel: 'technologies',
+    resetFilter: 'Reset filter',
+    hint: 'Click a slice or bar to filter',
+    byCategory: 'By category',
+    shownWord: 'shown',
+    techAcross: 'Technologies across projects',
+    ofTotalSuffix: 'of total',
+    filterAria: 'Filter by project category',
+    categories: { mobile: 'Mobile', web: 'Web' },
+  },
+  az: {
+    title: 'Portfel bölgüsü',
+    shownTpl: '{total} layihədən {matched} göstərilir',
+    projectOne: 'layihə',
+    projectMany: 'layihə',
+    categoryOne: 'kateqoriya',
+    categoryMany: 'kateqoriya',
+    technologiesLabel: 'texnologiya',
+    resetFilter: 'Filtrləri sıfırla',
+    hint: 'Süzmək üçün dilimə və ya sütuna klikləyin',
+    byCategory: 'Kateqoriya üzrə',
+    shownWord: 'göstərilir',
+    techAcross: 'Layihələrdə istifadə olunan texnologiyalar',
+    ofTotalSuffix: 'ümumi pay',
+    filterAria: 'Kateqoriyaya görə süzün',
+    categories: { mobile: 'Mobil', web: 'Veb' },
+  },
+  ru: {
+    title: 'Структура портфолио',
+    shownTpl: 'Показано {matched} из {total}',
+    projectOne: 'проект',
+    projectMany: 'проекта',
+    categoryOne: 'категория',
+    categoryMany: 'категории',
+    technologiesLabel: 'технологий',
+    resetFilter: 'Сбросить фильтр',
+    hint: 'Нажмите на сектор или столбец для фильтрации',
+    byCategory: 'По категориям',
+    shownWord: 'показано',
+    techAcross: 'Технологии в проектах',
+    ofTotalSuffix: 'от всех',
+    filterAria: 'Фильтр по категории проектов',
+    categories: { mobile: 'Мобильные', web: 'Веб' },
+  },
 };
 
 function getThemeMode() {
   return document.documentElement.getAttribute('data-theme') === 'dark'
     ? 'dark'
     : 'light';
+}
+
+function getLangCode() {
+  if (window.__portfolioI18n && typeof window.__portfolioI18n.getLang === 'function') {
+    const code = window.__portfolioI18n.getLang();
+    if (CHART_I18N[code]) return code;
+  }
+  const attr = (document.documentElement.getAttribute('lang') || 'en').toLowerCase();
+  return CHART_I18N[attr] ? attr : 'en';
 }
 
 function getCategoryColor(category, theme) {
@@ -61,13 +119,13 @@ function getCategoryColor(category, theme) {
   if (category === 'web') {
     return theme === 'dark' ? '#3fb950' : '#1a7f37';
   }
-  return theme === 'dark' ? '#8b949e' : '#656d76';
+  return theme === 'dark' ? '#9ba4ae' : '#57606a';
 }
 
 function getTechColor(tech, theme) {
   const map = theme === 'dark' ? TECH_COLORS_DARK : TECH_COLORS_LIGHT;
   if (map[tech]) return map[tech];
-  return theme === 'dark' ? '#8b949e' : '#57606a';
+  return theme === 'dark' ? '#9ba4ae' : '#57606a';
 }
 
 function readProjectsFromDom() {
@@ -111,7 +169,20 @@ function triggerSearchFilter(nextQuery) {
   searchInput.dispatchEvent(new Event('input', { bubbles: true }));
 }
 
-function CategoryTooltip({ active, payload, totalProjects }) {
+function formatProjectCount(count, copy, lang) {
+  if (lang === 'ru') {
+    const mod10 = count % 10;
+    const mod100 = count % 100;
+    if (mod10 === 1 && mod100 !== 11) return `${count} проект`;
+    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) {
+      return `${count} проекта`;
+    }
+    return `${count} проектов`;
+  }
+  return `${count} ${count === 1 ? copy.projectOne : copy.projectMany}`;
+}
+
+function CategoryTooltip({ active, payload, totalProjects, copy, lang }) {
   if (!active || !payload || !payload.length) return null;
   const item = payload[0].payload;
   const pct =
@@ -121,7 +192,7 @@ function CategoryTooltip({ active, payload, totalProjects }) {
     <div className="proj-chart-tooltip">
       <div className="proj-chart-tooltip-title">{item.name}</div>
       <div className="proj-chart-tooltip-metric">
-        {item.value} {item.value === 1 ? 'project' : 'projects'} · {pct}%
+        {formatProjectCount(item.value, copy, lang)} · {pct}%
       </div>
       {item.projects.length > 0 && (
         <div className="proj-chart-tooltip-list">
@@ -132,7 +203,7 @@ function CategoryTooltip({ active, payload, totalProjects }) {
   );
 }
 
-function TechTooltip({ active, payload, totalProjects }) {
+function TechTooltip({ active, payload, totalProjects, copy, lang }) {
   if (!active || !payload || !payload.length) return null;
   const item = payload[0].payload;
   const pct =
@@ -142,7 +213,7 @@ function TechTooltip({ active, payload, totalProjects }) {
     <div className="proj-chart-tooltip">
       <div className="proj-chart-tooltip-title">{item.name}</div>
       <div className="proj-chart-tooltip-metric">
-        {item.count} {item.count === 1 ? 'project' : 'projects'} · {pct}% of total
+        {formatProjectCount(item.count, copy, lang)} · {pct}% {copy.ofTotalSuffix}
       </div>
       {item.projects.length > 0 && (
         <div className="proj-chart-tooltip-list">
@@ -159,6 +230,9 @@ function ProjectsSummaryChart() {
     readFilterStateFromDom()
   );
   const [theme, setTheme] = useState(() => getThemeMode());
+  const [lang, setLang] = useState(() => getLangCode());
+
+  const copy = CHART_I18N[lang] || CHART_I18N.en;
 
   useEffect(() => {
     const observer = new MutationObserver(() => {
@@ -169,6 +243,20 @@ function ProjectsSummaryChart() {
       attributeFilter: ['data-theme'],
     });
     return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    function handleLangChange(event) {
+      const next = event && event.detail && event.detail.lang;
+      if (next && CHART_I18N[next]) {
+        setLang(next);
+      } else {
+        setLang(getLangCode());
+      }
+    }
+    window.addEventListener('portfolio:lang-change', handleLangChange);
+    return () =>
+      window.removeEventListener('portfolio:lang-change', handleLangChange);
   }, []);
 
   useEffect(() => {
@@ -202,7 +290,7 @@ function ProjectsSummaryChart() {
     projects.forEach((p) => {
       const cat = (p.category || 'other').toLowerCase();
       const label =
-        CATEGORY_LABELS[cat] || cat.charAt(0).toUpperCase() + cat.slice(1);
+        copy.categories[cat] || cat.charAt(0).toUpperCase() + cat.slice(1);
       const techs = Array.isArray(p.tech) ? p.tech : [];
 
       if (!categoryBuckets.has(cat)) {
@@ -258,14 +346,14 @@ function ProjectsSummaryChart() {
       matchedCount: matches,
       uniqueTechCount: sortedTech.length,
     };
-  }, [projects, filterState]);
+  }, [projects, filterState, copy]);
 
   const totalProjects = projects.length;
   const activeCat = (filterState.activeCategory || 'all').toLowerCase();
   const activeQuery = (filterState.query || '').trim().toLowerCase();
   const hasFilter = activeCat !== 'all' || activeQuery.length > 0;
 
-  const axisColor = theme === 'dark' ? '#8b949e' : '#57606a';
+  const axisColor = theme === 'dark' ? '#9ba4ae' : '#57606a';
   const gridColor = theme === 'dark' ? '#21262d' : '#eaeef2';
   const maxTechCount = Math.max(
     1,
@@ -299,20 +387,24 @@ function ProjectsSummaryChart() {
     <div className="proj-chart-card">
       <div className="proj-chart-header">
         <div className="proj-chart-title-group">
-          <h3 className="proj-chart-title">Portfolio Breakdown</h3>
+          <h3 className="proj-chart-title">{copy.title}</h3>
           <p className="proj-chart-subtitle">
             <span>
               {hasFilter
-                ? `${matchedCount} of ${totalProjects} shown`
-                : `${totalProjects} projects`}
+                ? copy.shownTpl
+                    .replace('{matched}', String(matchedCount))
+                    .replace('{total}', String(totalProjects))
+                : formatProjectCount(totalProjects, copy, lang)}
             </span>
             <span aria-hidden="true"> · </span>
             <span>
               {categoryData.length}{' '}
-              {categoryData.length === 1 ? 'category' : 'categories'}
+              {categoryData.length === 1 ? copy.categoryOne : copy.categoryMany}
             </span>
             <span aria-hidden="true"> · </span>
-            <span>{uniqueTechCount} technologies</span>
+            <span>
+              {uniqueTechCount} {copy.technologiesLabel}
+            </span>
           </p>
         </div>
         <div className="proj-chart-actions">
@@ -322,17 +414,17 @@ function ProjectsSummaryChart() {
               className="proj-chart-reset"
               onClick={handleClearFilters}
             >
-              Reset filter
+              {copy.resetFilter}
             </button>
           ) : (
-            <span className="proj-chart-hint">Click a slice or bar to filter</span>
+            <span className="proj-chart-hint">{copy.hint}</span>
           )}
         </div>
       </div>
 
       <div className="proj-chart-grid">
         <div className="proj-chart-pane proj-chart-pane--donut">
-          <div className="proj-chart-pane-label">By category</div>
+          <div className="proj-chart-pane-label">{copy.byCategory}</div>
           <div className="proj-chart-donut-wrap">
             <ResponsiveContainer width="100%" height={204}>
               <PieChart>
@@ -366,7 +458,11 @@ function ProjectsSummaryChart() {
                 </Pie>
                 <Tooltip
                   content={
-                    <CategoryTooltip totalProjects={totalProjects} />
+                    <CategoryTooltip
+                      totalProjects={totalProjects}
+                      copy={copy}
+                      lang={lang}
+                    />
                   }
                 />
               </PieChart>
@@ -374,12 +470,16 @@ function ProjectsSummaryChart() {
             <div className="proj-chart-donut-center" aria-hidden="true">
               <span className="proj-chart-center-val">{matchedCount}</span>
               <span className="proj-chart-center-lbl">
-                {hasFilter ? 'shown' : totalProjects === 1 ? 'project' : 'projects'}
+                {hasFilter
+                  ? copy.shownWord
+                  : totalProjects === 1
+                    ? copy.projectOne
+                    : copy.projectMany}
               </span>
             </div>
           </div>
 
-          <div className="proj-chart-legend" role="group" aria-label="Filter by project category">
+          <div className="proj-chart-legend" role="group" aria-label={copy.filterAria}>
             {categoryData.map((entry) => {
               const isSelected = activeCat === entry.key;
               const dimmed = activeCat !== 'all' && !isSelected;
@@ -413,7 +513,7 @@ function ProjectsSummaryChart() {
         </div>
 
         <div className="proj-chart-pane proj-chart-pane--bars">
-          <div className="proj-chart-pane-label">Technologies across projects</div>
+          <div className="proj-chart-pane-label">{copy.techAcross}</div>
           <div
             className="proj-chart-bars-wrap"
             style={{ height: `${techChartHeight}px` }}
@@ -457,7 +557,13 @@ function ProjectsSummaryChart() {
                         ? 'rgba(139, 148, 158, 0.10)'
                         : 'rgba(208, 215, 222, 0.30)',
                   }}
-                  content={<TechTooltip totalProjects={totalProjects} />}
+                  content={
+                    <TechTooltip
+                      totalProjects={totalProjects}
+                      copy={copy}
+                      lang={lang}
+                    />
+                  }
                 />
                 <Bar
                   dataKey="count"

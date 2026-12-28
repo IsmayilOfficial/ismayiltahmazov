@@ -1672,8 +1672,443 @@
   const drawerRepoLink = document.getElementById('drawer-repo-link');
   const drawerShareBtn = document.getElementById('drawer-share-btn');
   const drawerCopyUrlBtn = document.getElementById('drawer-copy-url-btn');
+
+  const caseTabOverview = document.getElementById('case-tab-overview');
+  const caseTabArch = document.getElementById('case-tab-arch');
+  const caseTabReadme = document.getElementById('case-tab-readme');
+  const caseTabPreview = document.getElementById('case-tab-preview');
+  const casePanelOverview = document.getElementById('case-panel-overview');
+  const casePanelArch = document.getElementById('case-panel-arch');
+  const casePanelReadme = document.getElementById('case-panel-readme');
+  const casePanelPreview = document.getElementById('case-panel-preview');
+
+  const archFlowStepsEl = document.getElementById('arch-flow-steps');
+  const archLayersGridEl = document.getElementById('arch-layers-grid');
+  const archDecisionsListEl = document.getElementById('arch-decisions-list');
+
+  const caseReadmeModeRendered = document.getElementById('case-readme-mode-rendered');
+  const caseReadmeModeRaw = document.getElementById('case-readme-mode-raw');
+  const caseReadmeCopy = document.getElementById('case-readme-copy');
+  const caseReadmeStatus = document.getElementById('case-readme-status');
+  const caseReadmeRendered = document.getElementById('case-readme-rendered');
+  const caseReadmeRaw = document.getElementById('case-readme-raw');
+
+  const casePreviewUrlLabel = document.getElementById('case-preview-url-label');
+  const casePreviewLoadBtn = document.getElementById('case-preview-load-btn');
+  const casePreviewExtLink = document.getElementById('case-preview-ext-link');
+  const casePreviewFrameWrap = document.getElementById('case-preview-frame-wrap');
+  const casePreviewPlaceholder = document.getElementById('case-preview-placeholder');
+
   let lastDrawerTrigger = null;
   let currentDrawerRepoUrl = '';
+  let activeCaseTab = 'overview';
+  let activeCaseReadmeMode = 'rendered';
+  let activeCaseReadmeMarkdown = '';
+  const caseReadmeCache = new Map();
+
+  const DEFAULT_PROJECT_ARCHITECTURES = {
+    'ISIPlay-iOS': {
+      flow: ['Touch / Click Input', 'Springboard App Router', 'Interactive App Frame', 'Animated Dock & State'],
+      layers: [
+        {
+          title: 'Shell & Home Grid',
+          desc: 'Emulates iOS home screen layout proportions, status bar clock, and icon grid responsiveness.',
+        },
+        {
+          title: 'App Lifecycle State',
+          desc: 'Handles launching, switching, and closing simulated apps with hardware-like scale transitions.',
+        },
+        {
+          title: 'CSS Motion Layer',
+          desc: 'Zero-dependency transitions tuned to keep 60fps animations on mobile and desktop browsers.',
+        },
+        {
+          title: 'GitHub Pages Delivery',
+          desc: 'Single static asset bundle allowing instant recruiter testing without Xcode or simulators.',
+        },
+      ],
+      decisions: [
+        'Kept dependencies at zero using vanilla JS/CSS so cold-load stays under a single network round-trip.',
+        'Isolated each mini-app view inside clean DOM containers for predictable focus and back navigation.',
+      ],
+    },
+    'SwiftUI-Weather': {
+      flow: ['Forecast Data Model', 'Theme State (Day / Night)', 'Composable Weather Views', 'SF Symbols & Gradients'],
+      layers: [
+        {
+          title: 'Forecast State Store',
+          desc: 'Tracks temperature metrics, multi-day hourly blocks, and user-toggled day/night appearance.',
+        },
+        {
+          title: 'Declarative View Tree',
+          desc: 'Splits hero conditions, daily rows, and location header into small reusable SwiftUI structs.',
+        },
+        {
+          title: 'Adaptive SF Symbols',
+          desc: 'Uses multicolor Apple SF Symbols and dynamic sky LinearGradients synchronized to weather state.',
+        },
+        {
+          title: 'Xcode Preview Harness',
+          desc: 'Structured preview providers verify compact and large iPhone screen ergonomics side by side.',
+        },
+      ],
+      decisions: [
+        'Preferred immutable value types for weather rows so SwiftUI diffing stays fast and bug-free.',
+        'Grouped theme gradient stops cleanly into a single binding for instant night-mode transitions.',
+      ],
+    },
+    simpleFlutterExamApp: {
+      flow: ['Question Bank Model', 'Quiz State Controller', 'Material Question Card', 'Instant Score Summary'],
+      layers: [
+        {
+          title: 'Typed Question Schema',
+          desc: 'Immutable Dart models representing prompt text, candidate options, and correct answer index.',
+        },
+        {
+          title: 'Stateful Progress Flow',
+          desc: 'Manages question index, answer locking, and cumulative scoring with clean reset lifecycle.',
+        },
+        {
+          title: 'Material UI Widgets',
+          desc: 'Responsive button spacing and clear visual states tuned for one-handed smartphone usage.',
+        },
+        {
+          title: 'Cross-Platform Build',
+          desc: 'Single Flutter codebase compilable to Android APKs and mobile targets from one project tree.',
+        },
+      ],
+      decisions: [
+        'Decoupled quiz state transitions from presentation widgets to make scoring rules straightforward to extend.',
+        'Prioritized high-contrast answer states and spacious tap targets for fast study sessions.',
+      ],
+    },
+    'Nigar-headhunter': {
+      flow: ['Profile & CV Input', 'AI Prompt & Parser', 'ATS Resume Builder', 'Interview Q&A Coach'],
+      layers: [
+        {
+          title: 'Structured Intake Form',
+          desc: 'Typed TypeScript schemas validate work history, skills, and target vacancy requirements.',
+        },
+        {
+          title: 'LLM Orchestration Layer',
+          desc: 'Generates role-tailored bullet points, match scores, and interview preparation prompts.',
+        },
+        {
+          title: 'ATS Document Formatter',
+          desc: 'Outputs clean single-column CV structures engineered for automated applicant tracking parsers.',
+        },
+        {
+          title: 'React Client Shell',
+          desc: 'Guided multi-step workflow keeping edits live-previewed before export or copy.',
+        },
+      ],
+      decisions: [
+        'Enforced strict TypeScript contracts on resume payloads so generated sections never drop fields.',
+        'Balanced AI rewriting suggestions with explicit user review steps to preserve factual accuracy.',
+      ],
+    },
+    KinoVault: {
+      flow: ['Catalog API / Data', 'Genre & Query Filter', 'Responsive Poster Grid', 'Movie Detail Route'],
+      layers: [
+        {
+          title: 'Media Catalog Engine',
+          desc: 'Indexes genres, release metadata, and search queries with snappy client-side responsiveness.',
+        },
+        {
+          title: 'Poster-First Card Grid',
+          desc: 'Adaptive CSS grid preserves balanced card aspect ratios from mobile screens to 4K monitors.',
+        },
+        {
+          title: 'Detail View Presenter',
+          desc: 'Surfaces synopsis, cast/rating signals, and genre tags cleanly without visual clutter.',
+        },
+        {
+          title: 'TypeScript UI Logic',
+          desc: 'Modular filtering and routing helpers built for clarity and easy API swap-in.',
+        },
+      ],
+      decisions: [
+        'Kept card chrome minimal so movie artwork and genre signals drive rapid visual scanning.',
+        'Built typed catalog adapters to isolate UI components from underlying metadata changes.',
+      ],
+    },
+    FMdataA: {
+      flow: ['CSV / Excel Upload', 'Client Tabular Parser', 'Cross-Filter Aggregator', 'Charts & Insights UI'],
+      layers: [
+        {
+          title: 'File Ingestion Pipeline',
+          desc: 'Parses spreadsheet rows client-side, detects column types (numeric, date, categorical), and normalizes nulls.',
+        },
+        {
+          title: 'Cross-Filter State Engine',
+          desc: 'Propagates chart selections across KPI cards, tables, and secondary charts in real time.',
+        },
+        {
+          title: 'Automated Insight Rules',
+          desc: 'Computes summary totals, outlier highlights, and distribution metrics automatically after upload.',
+        },
+        {
+          title: 'Responsive BI Canvas',
+          desc: 'Compact TypeScript dashboard grid engineered for zero-setup spreadsheet analysis in any browser.',
+        },
+      ],
+      decisions: [
+        'Processed datasets directly in the browser for instant zero-latency cross-filtering and user data privacy.',
+        'Typed column metadata detection so numeric aggregations stay accurate across messy CSV exports.',
+      ],
+    },
+  };
+
+  function getCaseI18n(key, fallback) {
+    const val = window.__portfolioI18n?.getLabel?.(key);
+    return val !== undefined && val !== '' ? val : fallback;
+  }
+
+  function renderArchitecturePanel(project) {
+    if (!project) return;
+    const localizedArch =
+      window.__portfolioI18n?.getProjectArchitecture?.(project.id) || null;
+    const arch = localizedArch || DEFAULT_PROJECT_ARCHITECTURES[project.id];
+    if (!arch) return;
+
+    const archHeadings = getCaseI18n('archHeadings', [
+      'System Data & Interaction Flow',
+      'Core Modules & Responsibilities',
+      'Key Engineering Decisions',
+    ]);
+    const flowH = document.getElementById('arch-flow-heading');
+    const layersH = document.getElementById('arch-layers-heading');
+    const decH = document.getElementById('arch-decisions-heading');
+    if (flowH && archHeadings[0]) flowH.textContent = archHeadings[0];
+    if (layersH && archHeadings[1]) layersH.textContent = archHeadings[1];
+    if (decH && archHeadings[2]) decH.textContent = archHeadings[2];
+
+    if (archFlowStepsEl) {
+      archFlowStepsEl.textContent = '';
+      (arch.flow || []).forEach((step, idx) => {
+        const badge = document.createElement('span');
+        badge.className = 'arch-step';
+        badge.textContent = step;
+        archFlowStepsEl.appendChild(badge);
+        if (idx < arch.flow.length - 1) {
+          const arrow = document.createElement('span');
+          arrow.className = 'arch-step-arrow';
+          arrow.setAttribute('aria-hidden', 'true');
+          arrow.textContent = '→';
+          archFlowStepsEl.appendChild(arrow);
+        }
+      });
+    }
+
+    if (archLayersGridEl) {
+      archLayersGridEl.textContent = '';
+      (arch.layers || []).forEach((layer) => {
+        const card = document.createElement('div');
+        card.className = 'arch-layer-card';
+        const title = document.createElement('h4');
+        title.className = 'arch-layer-title';
+        title.textContent = layer.title;
+        const desc = document.createElement('p');
+        desc.className = 'arch-layer-desc';
+        desc.textContent = layer.desc;
+        card.append(title, desc);
+        archLayersGridEl.appendChild(card);
+      });
+    }
+
+    if (archDecisionsListEl) {
+      archDecisionsListEl.textContent = '';
+      (arch.decisions || []).forEach((item) => {
+        const li = document.createElement('li');
+        li.textContent = item;
+        archDecisionsListEl.appendChild(li);
+      });
+    }
+  }
+
+  function setCaseReadmeMode(mode) {
+    activeCaseReadmeMode = mode === 'raw' ? 'raw' : 'rendered';
+    if (caseReadmeModeRendered) {
+      caseReadmeModeRendered.setAttribute(
+        'aria-pressed',
+        activeCaseReadmeMode === 'rendered' ? 'true' : 'false'
+      );
+    }
+    if (caseReadmeModeRaw) {
+      caseReadmeModeRaw.setAttribute(
+        'aria-pressed',
+        activeCaseReadmeMode === 'raw' ? 'true' : 'false'
+      );
+    }
+    if (caseReadmeRendered) {
+      caseReadmeRendered.classList.toggle('hidden', activeCaseReadmeMode === 'raw');
+    }
+    if (caseReadmeRaw) {
+      caseReadmeRaw.classList.toggle('hidden', activeCaseReadmeMode !== 'raw');
+    }
+  }
+
+  async function loadCaseStudyReadme(projectId) {
+    if (!projectId) return;
+    setCaseReadmeMode(activeCaseReadmeMode);
+
+    const renderMarkdownIntoPanel = (mdText) => {
+      activeCaseReadmeMarkdown = mdText || '';
+      if (caseReadmeCopy) caseReadmeCopy.disabled = !activeCaseReadmeMarkdown;
+      if (caseReadmeRaw) {
+        caseReadmeRaw.textContent =
+          activeCaseReadmeMarkdown ||
+          getCaseI18n('repoNoReadme', 'No README.md found in this repository.');
+      }
+      if (caseReadmeRendered) {
+        if (activeCaseReadmeMarkdown && typeof window.renderSafeMarkdown === 'function') {
+          window.renderSafeMarkdown(caseReadmeRendered, activeCaseReadmeMarkdown, {
+            repoBaseUrl: `https://github.com/IsmayilOfficial/${encodeURIComponent(projectId)}/blob/main/`,
+            rawBaseUrl: `https://raw.githubusercontent.com/IsmayilOfficial/${encodeURIComponent(projectId)}/main/`,
+          });
+        } else {
+          caseReadmeRendered.textContent = '';
+          const empty = document.createElement('div');
+          empty.className = 'md-empty';
+          empty.textContent = getCaseI18n(
+            'repoNoReadme',
+            'No README.md found in this repository.'
+          );
+          caseReadmeRendered.appendChild(empty);
+        }
+      }
+    };
+
+    if (caseReadmeCache.has(projectId)) {
+      if (caseReadmeStatus) caseReadmeStatus.classList.add('hidden');
+      renderMarkdownIntoPanel(caseReadmeCache.get(projectId));
+      return;
+    }
+
+    if (caseReadmeStatus) {
+      caseReadmeStatus.textContent = getCaseI18n(
+        'repoLoadingReadme',
+        'Fetching README.md from GitHub...'
+      );
+      caseReadmeStatus.classList.remove('hidden');
+    }
+    if (caseReadmeRendered) caseReadmeRendered.textContent = '';
+    if (caseReadmeRaw) caseReadmeRaw.textContent = '';
+
+    try {
+      const res = await fetch(`/api/github-repo/${encodeURIComponent(projectId)}/readme`);
+      if (!res.ok) throw new Error('Failed to load README');
+      const data = await res.json();
+      const md = typeof data.readme === 'string' ? data.readme : '';
+      caseReadmeCache.set(projectId, md);
+      if (currentOpenProjectId === projectId) {
+        if (caseReadmeStatus) caseReadmeStatus.classList.add('hidden');
+        renderMarkdownIntoPanel(md);
+      }
+    } catch {
+      if (caseReadmeStatus && currentOpenProjectId === projectId) {
+        caseReadmeStatus.textContent = getCaseI18n(
+          'repoReadmeError',
+          'Could not fetch README.md right now. Open on GitHub to view files.'
+        );
+        caseReadmeStatus.classList.remove('hidden');
+      }
+    }
+  }
+
+  function resetCasePreviewFrame(project) {
+    if (!casePreviewFrameWrap) return;
+    const existingIframe = casePreviewFrameWrap.querySelector('iframe');
+    if (existingIframe) existingIframe.remove();
+    if (casePreviewPlaceholder) {
+      casePreviewPlaceholder.classList.remove('hidden');
+      casePreviewPlaceholder.textContent = getCaseI18n(
+        'casePreviewPlaceholder',
+        'Click "Load Interactive Preview" to launch the live browser demo inline.'
+      );
+    }
+    if (casePreviewUrlLabel) {
+      casePreviewUrlLabel.textContent = project?.liveUrl || '';
+    }
+    if (casePreviewExtLink) {
+      casePreviewExtLink.href = project?.liveUrl || '#';
+    }
+  }
+
+  function mountCasePreviewFrame() {
+    const project = projectsDataMap.get(currentOpenProjectId);
+    if (!project || !project.liveUrl || !casePreviewFrameWrap) return;
+    if (casePreviewFrameWrap.querySelector('iframe')) return;
+
+    try {
+      const parsed = new URL(project.liveUrl);
+      if (parsed.protocol !== 'https:') return;
+      if (casePreviewPlaceholder) casePreviewPlaceholder.classList.add('hidden');
+      const iframe = document.createElement('iframe');
+      iframe.className = 'case-preview-frame';
+      iframe.src = parsed.href;
+      iframe.title = `${project.title} live preview`;
+      iframe.loading = 'lazy';
+      iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-popups');
+      casePreviewFrameWrap.appendChild(iframe);
+    } catch {
+      // Ignore malformed preview URL
+    }
+  }
+
+  function setCaseStudyTab(tabName) {
+    const normalized = ['overview', 'arch', 'readme', 'preview'].includes(tabName)
+      ? tabName
+      : 'overview';
+    activeCaseTab = normalized;
+
+    if (caseTabOverview) {
+      caseTabOverview.setAttribute('aria-selected', normalized === 'overview' ? 'true' : 'false');
+    }
+    if (caseTabArch) {
+      caseTabArch.setAttribute('aria-selected', normalized === 'arch' ? 'true' : 'false');
+    }
+    if (caseTabReadme) {
+      caseTabReadme.setAttribute('aria-selected', normalized === 'readme' ? 'true' : 'false');
+    }
+    if (caseTabPreview) {
+      caseTabPreview.setAttribute('aria-selected', normalized === 'preview' ? 'true' : 'false');
+    }
+
+    if (casePanelOverview) casePanelOverview.classList.toggle('hidden', normalized !== 'overview');
+    if (casePanelArch) casePanelArch.classList.toggle('hidden', normalized !== 'arch');
+    if (casePanelReadme) casePanelReadme.classList.toggle('hidden', normalized !== 'readme');
+    if (casePanelPreview) casePanelPreview.classList.toggle('hidden', normalized !== 'preview');
+
+    if (normalized === 'readme' && currentOpenProjectId) {
+      loadCaseStudyReadme(currentOpenProjectId);
+    }
+  }
+
+  if (caseTabOverview) caseTabOverview.addEventListener('click', () => setCaseStudyTab('overview'));
+  if (caseTabArch) caseTabArch.addEventListener('click', () => setCaseStudyTab('arch'));
+  if (caseTabReadme) caseTabReadme.addEventListener('click', () => setCaseStudyTab('readme'));
+  if (caseTabPreview) caseTabPreview.addEventListener('click', () => setCaseStudyTab('preview'));
+  if (caseReadmeModeRendered) {
+    caseReadmeModeRendered.addEventListener('click', () => setCaseReadmeMode('rendered'));
+  }
+  if (caseReadmeModeRaw) {
+    caseReadmeModeRaw.addEventListener('click', () => setCaseReadmeMode('raw'));
+  }
+  if (caseReadmeCopy) {
+    caseReadmeCopy.addEventListener('click', () => {
+      if (!activeCaseReadmeMarkdown) return;
+      copyText(
+        activeCaseReadmeMarkdown,
+        caseReadmeCopy,
+        caseReadmeCopy.dataset.defaultLabel || caseReadmeCopy.textContent || 'Copy Markdown',
+        caseReadmeCopy.dataset.copiedLabel || 'Copied!'
+      );
+    });
+  }
+  if (casePreviewLoadBtn) {
+    casePreviewLoadBtn.addEventListener('click', mountCasePreviewFrame);
+  }
 
   function renderDrawerContent(project) {
     const localized =
@@ -1754,6 +2189,13 @@
       }
     }
 
+    if (caseTabPreview) {
+      caseTabPreview.classList.toggle('hidden', !project.liveUrl);
+    }
+
+    renderArchitecturePanel(project);
+    resetCasePreviewFrame(project);
+
     if (drawerLiveLink) {
       if (project.liveUrl) {
         drawerLiveLink.href = project.liveUrl;
@@ -1776,6 +2218,7 @@
     currentOpenProjectId = project.id;
 
     renderDrawerContent(project);
+    setCaseStudyTab('overview');
     if (!skipUrlSync) {
       syncShareUrl();
     }
@@ -1793,6 +2236,7 @@
     if (!caseDrawer || caseDrawer.classList.contains('hidden')) return;
     currentOpenProjectId = '';
     syncShareUrl();
+    resetCasePreviewFrame(null);
     caseDrawer.classList.remove('is-open');
     setTimeout(() => {
       caseDrawer.classList.add('hidden');
@@ -1824,6 +2268,29 @@
       closeCaseStudy();
     }
   });
+
+  // Keyboard ArrowLeft/ArrowRight navigation across all ARIA tablists
+  document.querySelectorAll('[role="tablist"]').forEach((tablist) => {
+    tablist.addEventListener('keydown', (e) => {
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+      const tabs = Array.from(tablist.querySelectorAll('[role="tab"]:not(.hidden)'));
+      if (!tabs.length) return;
+      const idx = tabs.indexOf(document.activeElement);
+      if (idx === -1) return;
+      e.preventDefault();
+      let nextIdx = idx;
+      if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') nextIdx = 0;
+      else if (e.key === 'End') nextIdx = tabs.length - 1;
+      const nextTab = tabs[nextIdx];
+      if (nextTab) {
+        nextTab.focus();
+        nextTab.click();
+      }
+    });
+  });
+
   if (drawerShareBtn) {
     drawerShareBtn.addEventListener('click', () => {
       syncShareUrl();
