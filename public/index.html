@@ -261,6 +261,57 @@
         border-bottom: 1px solid var(--border-muted);
       }
 
+      .profile-title-text {
+        display: inline-block;
+        animation: profileTitleFade 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      .profile-title-caret {
+        display: inline-block;
+        width: 2px;
+        height: 0.9em;
+        margin-left: 3px;
+        vertical-align: -0.08em;
+        background-color: var(--accent);
+        border-radius: 1px;
+        animation: caretBlink 0.75s step-end infinite;
+      }
+
+      .profile-title-caret.is-done {
+        opacity: 0;
+        animation: caretFadeOut 0.4s ease 0.7s forwards;
+      }
+
+      @keyframes profileTitleFade {
+        from {
+          opacity: 0;
+          transform: translateY(4px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes caretBlink {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0;
+        }
+      }
+
+      @keyframes caretFadeOut {
+        from {
+          opacity: 1;
+        }
+        to {
+          opacity: 0;
+        }
+      }
+
       .badges {
         display: flex;
         flex-wrap: wrap;
@@ -556,6 +607,18 @@
       }
 
       @media (prefers-reduced-motion: reduce) {
+        .profile-title-text,
+        .profile-title-caret,
+        .profile-title-caret.is-done {
+          animation: none !important;
+          opacity: 1;
+          transform: none;
+        }
+
+        .profile-title-caret {
+          display: none;
+        }
+
         .skill-card,
         .skill-fill {
           transition: none !important;
@@ -1220,6 +1283,255 @@
           grid-template-columns: 1fr;
         }
       }
+
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        background: rgba(1, 4, 9, 0.55);
+        backdrop-filter: blur(2px);
+        opacity: 0;
+        transition: opacity 0.18s ease;
+      }
+
+      .modal-backdrop.is-open {
+        opacity: 1;
+      }
+
+      .modal-backdrop.hidden {
+        display: none;
+      }
+
+      .modal-dialog {
+        width: 100%;
+        max-width: 480px;
+        background: var(--bg);
+        color: var(--fg);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        box-shadow: 0 16px 40px rgba(1, 4, 9, 0.28);
+        overflow: hidden;
+        transform: translateY(8px) scale(0.985);
+        transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .modal-backdrop.is-open .modal-dialog {
+        transform: translateY(0) scale(1);
+      }
+
+      .modal-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 16px;
+        background: var(--canvas);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .modal-title {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0;
+        font-size: 14.5px;
+        font-weight: 600;
+        color: var(--fg);
+      }
+
+      .modal-title svg {
+        width: 16px;
+        height: 16px;
+        fill: #c14438;
+        flex-shrink: 0;
+      }
+
+      .modal-close {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        padding: 0;
+        border: 1px solid transparent;
+        border-radius: 6px;
+        background: transparent;
+        color: var(--fg-muted);
+        font-size: 18px;
+        line-height: 1;
+        cursor: pointer;
+      }
+
+      .modal-close:hover {
+        color: var(--fg);
+        background: var(--hover-surface);
+        border-color: var(--border);
+      }
+
+      .modal-body {
+        padding: 16px;
+      }
+
+      .email-copy-box {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 10px 12px;
+        margin-bottom: 16px;
+        background: var(--canvas);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+      }
+
+      .email-copy-address {
+        font-family: var(--mono);
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--fg);
+        word-break: break-all;
+      }
+
+      .email-copy-actions {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .modal-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        padding: 5px 11px;
+        font-family: var(--sans);
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--fg);
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        text-decoration: none;
+        cursor: pointer;
+      }
+
+      .modal-btn:hover {
+        background: var(--hover-surface);
+        border-color: var(--border-hover);
+      }
+
+      .modal-btn--primary {
+        color: #ffffff;
+        background: #1f883d;
+        border-color: #1f883d;
+      }
+
+      .modal-btn--primary:hover {
+        background: #1a7f37;
+        border-color: #1a7f37;
+      }
+
+      .modal-btn:disabled {
+        opacity: 0.65;
+        cursor: not-allowed;
+      }
+
+      .contact-form {
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+      }
+
+      .contact-row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .contact-field {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .contact-field label {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--fg);
+      }
+
+      .contact-input,
+      .contact-textarea {
+        width: 100%;
+        padding: 7px 10px;
+        font-family: var(--sans);
+        font-size: 13px;
+        color: var(--fg);
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        outline: none;
+      }
+
+      .contact-textarea {
+        resize: vertical;
+        min-height: 92px;
+      }
+
+      .contact-input:focus,
+      .contact-textarea:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 2px rgba(9, 105, 218, 0.18);
+      }
+
+      [data-theme="dark"] .contact-input:focus,
+      [data-theme="dark"] .contact-textarea:focus {
+        box-shadow: 0 0 0 2px rgba(47, 129, 247, 0.25);
+      }
+
+      .contact-status {
+        padding: 8px 10px;
+        border-radius: 6px;
+        font-size: 12.5px;
+        font-weight: 500;
+      }
+
+      .contact-status--success {
+        color: var(--streak-active-fg);
+        background: var(--streak-active-bg);
+        border: 1px solid var(--streak-active-border);
+      }
+
+      .contact-status--error {
+        color: #cf222e;
+        background: rgba(207, 34, 46, 0.08);
+        border: 1px solid rgba(207, 34, 46, 0.35);
+      }
+
+      [data-theme="dark"] .contact-status--error {
+        color: #ff7b72;
+        background: rgba(248, 81, 73, 0.12);
+        border-color: rgba(248, 81, 73, 0.4);
+      }
+
+      .modal-footer-actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 8px;
+        margin-top: 4px;
+      }
+
+      @media (max-width: 520px) {
+        .contact-row {
+          grid-template-columns: 1fr;
+        }
+      }
     </style>
   </head>
   <body>
@@ -1291,7 +1603,7 @@
         </div>
 
         <article id="panel-preview" class="markdown-body" role="tabpanel" aria-labelledby="tab-preview">
-          <h1>Ismayil Tahmazov</h1>
+          <h1 id="profile-title" aria-label="Ismayil Tahmazov"><span id="profile-title-text" class="profile-title-text">Ismayil Tahmazov</span><span id="profile-title-caret" class="profile-title-caret hidden" aria-hidden="true"></span></h1>
 
           <div class="badges">
             <a
@@ -1322,7 +1634,13 @@
               <span>ismayil-tahmazov</span>
             </a>
 
-            <a class="badge badge--gmail" href="mailto:tahmazov.ismayil@gmail.com">
+            <a
+              id="gmail-badge"
+              class="badge badge--gmail"
+              href="mailto:tahmazov.ismayil@gmail.com"
+              aria-haspopup="dialog"
+              aria-controls="contact-modal"
+            >
               <svg aria-hidden="true" viewBox="0 0 24 24">
                 <path
                   d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"
@@ -2027,6 +2345,114 @@
       </section>
     </main>
 
+    <div
+      id="contact-modal"
+      class="modal-backdrop hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="contact-modal-title"
+    >
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h2 id="contact-modal-title" class="modal-title">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path
+                d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"
+              ></path>
+            </svg>
+            Contact Ismayil Tahmazov
+          </h2>
+          <button
+            id="contact-modal-close"
+            class="modal-close"
+            type="button"
+            aria-label="Close contact dialog"
+          >
+            &times;
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <div class="email-copy-box">
+            <span class="email-copy-address">tahmazov.ismayil@gmail.com</span>
+            <div class="email-copy-actions">
+              <button id="copy-email-btn" class="modal-btn" type="button">
+                Copy email
+              </button>
+              <a
+                id="mailto-fallback-link"
+                class="modal-btn"
+                href="mailto:tahmazov.ismayil@gmail.com"
+              >
+                Open Mail App
+              </a>
+            </div>
+          </div>
+
+          <form id="contact-form" class="contact-form" novalidate>
+            <div class="contact-row">
+              <div class="contact-field">
+                <label for="contact-name">Your Name</label>
+                <input
+                  id="contact-name"
+                  class="contact-input"
+                  name="name"
+                  type="text"
+                  placeholder="Alex Johnson"
+                  required
+                />
+              </div>
+
+              <div class="contact-field">
+                <label for="contact-email">Your Email</label>
+                <input
+                  id="contact-email"
+                  class="contact-input"
+                  name="email"
+                  type="email"
+                  placeholder="alex@example.com"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="contact-field">
+              <label for="contact-subject">Subject</label>
+              <input
+                id="contact-subject"
+                class="contact-input"
+                name="subject"
+                type="text"
+                placeholder="Mobile / Web project collaboration"
+              />
+            </div>
+
+            <div class="contact-field">
+              <label for="contact-message">Message</label>
+              <textarea
+                id="contact-message"
+                class="contact-textarea"
+                name="message"
+                placeholder="Write a message..."
+                required
+              ></textarea>
+            </div>
+
+            <div id="contact-status" class="contact-status hidden" role="status"></div>
+
+            <div class="modal-footer-actions">
+              <button id="copy-details-btn" class="modal-btn" type="button">
+                Copy Details
+              </button>
+              <button id="contact-submit-btn" class="modal-btn modal-btn--primary" type="submit">
+                Send Message
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
     <script>
       (function () {
         const previewTab = document.getElementById('tab-preview');
@@ -2403,6 +2829,200 @@
               localStorage.setItem('theme', nextTheme);
             } catch {}
             syncThemeButton();
+          });
+        }
+
+        const profileTitleTextEl = document.getElementById('profile-title-text');
+        const profileTitleCaretEl = document.getElementById('profile-title-caret');
+        if (profileTitleTextEl && !prefersReducedMotion) {
+          const fullTitle = profileTitleTextEl.textContent || 'Ismayil Tahmazov';
+          profileTitleTextEl.textContent = '';
+          if (profileTitleCaretEl) {
+            profileTitleCaretEl.classList.remove('hidden');
+          }
+          let charIdx = 0;
+          const stepMs = 46;
+          const typeNext = () => {
+            charIdx += 1;
+            profileTitleTextEl.textContent = fullTitle.slice(0, charIdx);
+            if (charIdx < fullTitle.length) {
+              setTimeout(typeNext, stepMs);
+            } else if (profileTitleCaretEl) {
+              profileTitleCaretEl.classList.add('is-done');
+            }
+          };
+          setTimeout(typeNext, 90);
+        }
+
+        const gmailBadge = document.getElementById('gmail-badge');
+        const contactModal = document.getElementById('contact-modal');
+        const contactModalClose = document.getElementById('contact-modal-close');
+        const copyEmailBtn = document.getElementById('copy-email-btn');
+        const copyDetailsBtn = document.getElementById('copy-details-btn');
+        const contactForm = document.getElementById('contact-form');
+        const contactStatus = document.getElementById('contact-status');
+        const contactSubmitBtn = document.getElementById('contact-submit-btn');
+        const contactNameInput = document.getElementById('contact-name');
+        const contactEmailInput = document.getElementById('contact-email');
+        const contactSubjectInput = document.getElementById('contact-subject');
+        const contactMessageInput = document.getElementById('contact-message');
+        const mailtoFallbackLink = document.getElementById('mailto-fallback-link');
+        const EMAIL_ADDRESS = 'tahmazov.ismayil@gmail.com';
+
+        function updateMailtoHref() {
+          if (!mailtoFallbackLink) return;
+          const subject = (contactSubjectInput?.value || '').trim();
+          const body = (contactMessageInput?.value || '').trim();
+          const params = new URLSearchParams();
+          if (subject) params.set('subject', subject);
+          if (body) params.set('body', body);
+          const qs = params.toString();
+          mailtoFallbackLink.href = qs ? `mailto:${EMAIL_ADDRESS}?${qs}` : `mailto:${EMAIL_ADDRESS}`;
+        }
+
+        function setContactStatus(kind, text) {
+          if (!contactStatus) return;
+          contactStatus.className = `contact-status ${kind === 'error' ? 'contact-status--error' : 'contact-status--success'}`;
+          contactStatus.textContent = text;
+        }
+
+        function openContactModal() {
+          if (!contactModal) return;
+          if (contactStatus) {
+            contactStatus.className = 'contact-status hidden';
+            contactStatus.textContent = '';
+          }
+          contactModal.classList.remove('hidden');
+          requestAnimationFrame(() => {
+            contactModal.classList.add('is-open');
+          });
+          if (contactNameInput) {
+            setTimeout(() => contactNameInput.focus(), 40);
+          }
+        }
+
+        function closeContactModal() {
+          if (!contactModal || contactModal.classList.contains('hidden')) return;
+          contactModal.classList.remove('is-open');
+          setTimeout(() => {
+            contactModal.classList.add('hidden');
+          }, 180);
+          if (gmailBadge) gmailBadge.focus();
+        }
+
+        async function copyText(text, btn, defaultLabel, copiedLabel) {
+          try {
+            await navigator.clipboard.writeText(text);
+          } catch {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+          }
+          if (btn) {
+            btn.textContent = copiedLabel;
+            setTimeout(() => {
+              btn.textContent = defaultLabel;
+            }, 1800);
+          }
+        }
+
+        if (gmailBadge) {
+          gmailBadge.addEventListener('click', (e) => {
+            e.preventDefault();
+            openContactModal();
+          });
+        }
+
+        if (contactModalClose) {
+          contactModalClose.addEventListener('click', closeContactModal);
+        }
+
+        if (contactModal) {
+          contactModal.addEventListener('click', (e) => {
+            if (e.target === contactModal) {
+              closeContactModal();
+            }
+          });
+        }
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && contactModal && !contactModal.classList.contains('hidden')) {
+            closeContactModal();
+          }
+        });
+
+        if (copyEmailBtn) {
+          copyEmailBtn.addEventListener('click', () => {
+            copyText(EMAIL_ADDRESS, copyEmailBtn, 'Copy email', 'Copied!');
+          });
+        }
+
+        if (copyDetailsBtn) {
+          copyDetailsBtn.addEventListener('click', () => {
+            const details = [
+              'Ismayil Tahmazov',
+              `Email: ${EMAIL_ADDRESS}`,
+              'GitHub: https://github.com/IsmayilOfficial',
+              'LinkedIn: https://www.linkedin.com/in/ismayil-tahmazov-3bab17141/',
+            ].join('\n');
+            copyText(details, copyDetailsBtn, 'Copy Details', 'Copied!');
+          });
+        }
+
+        if (contactSubjectInput) contactSubjectInput.addEventListener('input', updateMailtoHref);
+        if (contactMessageInput) contactMessageInput.addEventListener('input', updateMailtoHref);
+
+        if (contactForm) {
+          contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = (contactNameInput?.value || '').trim();
+            const email = (contactEmailInput?.value || '').trim();
+            const subject = (contactSubjectInput?.value || '').trim();
+            const message = (contactMessageInput?.value || '').trim();
+
+            if (!name || !email || !message) {
+              setContactStatus('error', 'Please fill in your name, email, and message.');
+              return;
+            }
+
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+              setContactStatus('error', 'Please enter a valid email address.');
+              return;
+            }
+
+            if (contactSubmitBtn) {
+              contactSubmitBtn.disabled = true;
+              contactSubmitBtn.textContent = 'Sending...';
+            }
+
+            try {
+              const res = await fetch('/api/contact', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, email, subject, message }),
+              });
+              const result = await res.json().catch(() => ({}));
+              if (!res.ok) {
+                setContactStatus('error', result.error || 'Unable to send message right now.');
+                return;
+              }
+              setContactStatus('success', `Message sent! Thanks for reaching out, ${name}.`);
+              contactForm.reset();
+              updateMailtoHref();
+            } catch {
+              setContactStatus('error', 'Network error while sending message. Try copying the email instead.');
+            } finally {
+              if (contactSubmitBtn) {
+                contactSubmitBtn.disabled = false;
+                contactSubmitBtn.textContent = 'Send Message';
+              }
+            }
           });
         }
       })();

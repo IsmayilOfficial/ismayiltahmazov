@@ -170,7 +170,44 @@ async function fetchGitHubStats() {
   return payload;
 }
 
+app.use(express.json({ limit: '32kb' }));
 app.use(express.static(publicDir));
+
+const contactSubmissions = [];
+
+app.post('/api/contact', (req, res) => {
+  const { name, email, subject, message } = req.body || {};
+  const trimmedName = typeof name === 'string' ? name.trim() : '';
+  const trimmedEmail = typeof email === 'string' ? email.trim() : '';
+  const trimmedSubject = typeof subject === 'string' ? subject.trim() : '';
+  const trimmedMessage = typeof message === 'string' ? message.trim() : '';
+
+  if (!trimmedName || !trimmedEmail || !trimmedMessage) {
+    res.status(400).json({ error: 'Name, email, and message are required.' });
+    return;
+  }
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+    res.status(400).json({ error: 'Please enter a valid email address.' });
+    return;
+  }
+
+  const entry = {
+    id: `msg_${Date.now()}`,
+    name: trimmedName.slice(0, 120),
+    email: trimmedEmail.slice(0, 160),
+    subject: (trimmedSubject || 'Portfolio Inquiry').slice(0, 160),
+    message: trimmedMessage.slice(0, 4000),
+    receivedAt: new Date().toISOString(),
+  };
+
+  contactSubmissions.push(entry);
+  if (contactSubmissions.length > 100) {
+    contactSubmissions.shift();
+  }
+
+  res.status(201).json({ ok: true, id: entry.id, receivedAt: entry.receivedAt });
+});
 
 app.get('/raw/readme', async (_req, res) => {
   try {
