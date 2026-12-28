@@ -13,6 +13,17 @@ I am a mobile developer with experience in the web application creation. I had c
 
 ![TypeScript](https://img.shields.io/badge/TypeScript-90%25_Advanced-3178C6?style=flat-square&logo=typescript&logoColor=white) ![React](https://img.shields.io/badge/React-88%25_Advanced-087EA4?style=flat-square&logo=react&logoColor=white) ![Flutter](https://img.shields.io/badge/Flutter-65%25_Learning-02569B?style=flat-square&logo=flutter&logoColor=white) ![Swift](https://img.shields.io/badge/Swift-60%25_Learning-F05138?style=flat-square&logo=swift&logoColor=white)
 
+## Featured Projects
+
+| Project | Type | Tech Stack | Links |
+|---|---|---|---|
+| **ISIPlay-iOS** | Mobile | JavaScript · HTML · CSS | [Live Demo](https://ismayilofficial.github.io/ISIPlay-iOS/) · [GitHub](https://github.com/IsmayilOfficial/ISIPlay-iOS) |
+| **SwiftUI-Weather** | Mobile | Swift · SwiftUI · iOS | [GitHub](https://github.com/IsmayilOfficial/SwiftUI-Weather) |
+| **simpleFlutterExamApp** | Mobile | Flutter · Dart · Android | [GitHub](https://github.com/IsmayilOfficial/simpleFlutterExamApp) |
+| **Nigar-headhunter** | Web | TypeScript · React · AI / LLM | [GitHub](https://github.com/IsmayilOfficial/Nigar-headhunter) |
+| **KinoVault** | Web | TypeScript · JavaScript · CSS | [GitHub](https://github.com/IsmayilOfficial/KinoVault) |
+| **FMdataA** | Web | TypeScript · HTML · CSS | [GitHub](https://github.com/IsmayilOfficial/FMdataA) |
+
 ## GitHub Stats & Contribution Streak
 
 ![IsmayilOfficial's GitHub stats](https://github-readme-stats.vercel.app/api?username=IsmayilOfficial&show_icons=true&hide_border=true)
