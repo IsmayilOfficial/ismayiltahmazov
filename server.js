@@ -1331,6 +1331,123 @@ app.get('/api/featured-projects', async (req, res) => {
   }
 });
 
+async function generateSyncedReadme() {
+  const [statsRes, projectsRes] = await Promise.allSettled([
+    statsCache ? Promise.resolve(statsCache) : fetchGitHubStats(),
+    projectsCache ? Promise.resolve(projectsCache) : fetchFeaturedProjects(),
+  ]);
+
+  const stats = statsRes.status === 'fulfilled' && statsRes.value ? statsRes.value : null;
+  const projects =
+    projectsRes.status === 'fulfilled' && projectsRes.value && Array.isArray(projectsRes.value.projects)
+      ? projectsRes.value.projects
+      : FEATURED_PROJECTS_SEED;
+
+  const publicRepos = stats?.publicRepos ?? 142;
+  const totalStars = stats?.totalStars ?? 9;
+  const totalContributions = stats?.totalContributions ?? 1625;
+  const currentStreak = stats?.currentStreak ?? 30;
+  const longestStreak = stats?.longestStreak ?? 30;
+  const topLangLine = Array.isArray(stats?.topLanguages) && stats.topLanguages.length
+    ? stats.topLanguages
+        .slice(0, 5)
+        .map((l) => `**${l.name}** (${l.percent}%)`)
+        .join(' · ')
+    : '**TypeScript** · **Jupyter Notebook** · **JavaScript** · **Kotlin** · **Swift**';
+
+  const projectRows = projects
+    .map((p) => {
+      const typeLabel = p.category === 'mobile' ? 'Mobile' : 'Web';
+      const techText = Array.isArray(p.tech) ? p.tech.join(' · ') : '';
+      const starsNum = typeof p.stars === 'number' ? p.stars : 0;
+      const links = [
+        p.liveUrl ? `[Live Demo](${p.liveUrl})` : null,
+        `[GitHub](${p.repoUrl})`,
+      ]
+        .filter(Boolean)
+        .join(' · ');
+      return `| **${p.title}** | ${typeLabel} | ${techText} | ⭐ ${starsNum} | ${links} |`;
+    })
+    .join('\n');
+
+  const timestamp = new Date().toISOString().split('T')[0];
+
+  const markdown = `# Ismayil Tahmazov
+[![GitHub Badge](https://img.shields.io/badge/-@IsmayilOfficial-181717?style=flat-square&labelColor=181717&logo=github&logoColor=white)](https://github.com/IsmayilOfficial) [![Linkedin Badge](https://img.shields.io/badge/-ismayil--tahmazov-0A66C2?style=flat-square&logo=Linkedin&logoColor=white)](https://www.linkedin.com/in/ismayil-tahmazov-3bab17141/) [![Gmail Badge](https://img.shields.io/badge/-tahmazov.ismayil@gmail.com-c14438?style=flat-square&logo=Gmail&logoColor=white)](mailto:tahmazov.ismayil@gmail.com) [![Instagram Badge](https://img.shields.io/badge/-@ismayil__bey-E4405F?style=flat-square&logo=instagram&logoColor=white)](https://www.instagram.com/ismayil_bey) [![Facebook Badge](https://img.shields.io/badge/-Facebook-1877F2?style=flat-square&logo=facebook&logoColor=white)](https://www.facebook.com/100007459174569)
+
+I am a mobile developer with experience in the web application creation. I had contact with various technologies, such as Photoshop, Adobe XD, Figma, UI / UX, HTML, CSS, TypeScript, React Native, Node, React, with specialized full stack web training, but what really motivates me is mobile development with Flutter and Swift. Take a look at some of my projects!
+
+- 🔭 I’m currently working on Mobile Apps
+- 🌱 I’m currently learning Flutter for Android Apps and Swift for iOS
+- 💬 Ask me about: tech, "flash" and "this is us" series
+- ⚡ Languages: Swift, React, JavaScript, Flutter
+- 🕵️‍hunting for bugs
+
+## Live GitHub Snapshot (${timestamp})
+
+- **Public Repositories:** ${publicRepos}
+- **Total Stars:** ${totalStars}
+- **Contributions (Past Year):** ${Number(totalContributions).toLocaleString()}
+- **Streaks:** ${currentStreak}d current · ${longestStreak}d longest
+- **Top Languages:** ${topLangLine}
+
+## Skills & Proficiency
+
+![TypeScript](https://img.shields.io/badge/TypeScript-90%25_Advanced-3178C6?style=flat-square&logo=typescript&logoColor=white) ![React](https://img.shields.io/badge/React-88%25_Advanced-087EA4?style=flat-square&logo=react&logoColor=white) ![Flutter](https://img.shields.io/badge/Flutter-65%25_Learning-02569B?style=flat-square&logo=flutter&logoColor=white) ![Swift](https://img.shields.io/badge/Swift-60%25_Learning-F05138?style=flat-square&logo=swift&logoColor=white)
+
+## Featured Projects
+
+| Project | Type | Tech Stack | Stars | Links |
+|---|---|---|---:|---|
+${projectRows}
+
+## Experience & Education
+
+- **2023 – Present** · **Mobile App Developer (Flutter & Swift)** — Cross-platform Flutter/Dart apps and native Swift/SwiftUI iOS prototypes
+- **Ongoing** · **Freelance Web Developer & QA Engineer** — Full-stack TypeScript, React, Node.js apps & Playwright/SQL testing
+- **2021 – Present** · **IT Specialist, Efir-az MMC** — Windows infrastructure, LAN/WAN, Active Directory, GPO, and 1C support
+- **2019 – 2021** · **Specialized Full-Stack Web & Mobile Training** — UI/UX (Figma, Adobe XD, Photoshop), React, React Native, Node.js, Kotlin & Java
+
+## Certifications & Achievements
+
+- **Flutter & Dart Mobile Development** (*Mobile Track · Verified*) — Cross-platform Android UI, quiz flows, and modular Dart architecture
+- **Swift & SwiftUI iOS Engineering** (*iOS Track · Verified*) — Native iOS layouts, animated indicators, and weather interfaces
+- **Specialized Full-Stack Web Training** (*2019 – 2021 · Verified*) — HTML5, CSS3, TypeScript, React, React Native, and Node.js
+- **UI / UX & Interactive Prototyping** (*Completed*) — Design systems and wireframes with Figma, Adobe XD, and Photoshop
+- **QA Engineering & Bug-Hunting Practice** (*Achievement*) — Edge-case validation, Playwright, Pytest, Postman, and SQL verification
+- **${publicRepos} Public Repositories & ${currentStreak}-Day Streak** (*Milestone*) — ${Number(totalContributions).toLocaleString()} annual contributions on [\`@IsmayilOfficial\`](https://github.com/IsmayilOfficial)
+
+---
+⭐️ From [IsmayilOfficial](https://github.com/IsmayilOfficial) · Auto-synced snapshot (${timestamp})
+`;
+
+  return {
+    markdown,
+    generatedAt: new Date().toISOString(),
+    stats: {
+      publicRepos,
+      totalStars,
+      totalContributions,
+      currentStreak,
+    },
+  };
+}
+
+app.get('/api/readme-sync', async (req, res) => {
+  try {
+    const result = await generateSyncedReadme();
+    if (req.query.format === 'json') {
+      res.json(result);
+      return;
+    }
+    res.type('text/markdown; charset=utf-8').send(result.markdown);
+  } catch (err) {
+    res.status(500).json({
+      error: err instanceof Error ? err.message : 'Unable to generate synced README',
+    });
+  }
+});
+
 app.get('/raw/readme', async (_req, res) => {
   try {
     const content = await fs.readFile(readmePath, 'utf-8');

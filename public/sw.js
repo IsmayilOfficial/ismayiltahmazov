@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'ismayil-portfolio-v2';
+const CACHE_VERSION = 'ismayil-portfolio-v3';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 
@@ -10,6 +10,8 @@ const PRECACHE_URLS = [
   '/pwa-512x512.png',
   '/apple-touch-icon.png',
   '/og-card.png',
+  '/assets/styles.css',
+  '/assets/app.js',
   '/assets/projects-chart.js',
   '/assets/i18n.js',
   '/assets/repo-explorer.js',
