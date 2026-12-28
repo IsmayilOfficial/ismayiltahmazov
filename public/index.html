@@ -14,6 +14,19 @@
       content="GitHub profile README for Ismayil Tahmazov (IsmayilOfficial)."
     />
     <meta property="og:type" content="website" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          var prefersDark =
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+          }
+        } catch {}
+      })();
+    </script>
     <style>
       *,
       *::before,
@@ -27,11 +40,58 @@
         --canvas: #f6f8fa;
         --border: #d0d7de;
         --border-muted: #d8dee4;
+        --border-hover: #afb8c1;
         --fg: #1f2328;
         --fg-muted: #656d76;
         --accent: #0969da;
+        --hover-surface: #f3f4f6;
+        --track-bg: #e1e6ec;
+        --streak-active-bg: #f0fdf4;
+        --streak-active-border: #1f883d;
+        --streak-active-fg: #1a7f37;
+        --kind-mobile-fg: #0550ae;
+        --kind-mobile-bg: #ddf4ff;
+        --kind-mobile-border: #b6e3ff;
+        --kind-web-fg: #1a7f37;
+        --kind-web-bg: #dafbe1;
+        --kind-web-border: #aceebb;
+        --contrib-0: #ebedf0;
+        --contrib-1: #9be9a8;
+        --contrib-2: #40c463;
+        --contrib-3: #30a14e;
+        --contrib-4: #216e39;
+        --contrib-outline: rgba(27, 31, 35, 0.06);
         --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
         --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+      }
+
+      [data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #0d1117;
+        --canvas: #161b22;
+        --border: #30363d;
+        --border-muted: #21262d;
+        --border-hover: #484f58;
+        --fg: #e6edf3;
+        --fg-muted: #8b949e;
+        --accent: #2f81f7;
+        --hover-surface: #21262d;
+        --track-bg: #21262d;
+        --streak-active-bg: rgba(46, 160, 67, 0.12);
+        --streak-active-border: #2ea043;
+        --streak-active-fg: #3fb950;
+        --kind-mobile-fg: #79c0ff;
+        --kind-mobile-bg: rgba(56, 139, 253, 0.15);
+        --kind-mobile-border: rgba(56, 139, 253, 0.4);
+        --kind-web-fg: #56d364;
+        --kind-web-bg: rgba(46, 160, 67, 0.15);
+        --kind-web-border: rgba(46, 160, 67, 0.4);
+        --contrib-0: #161b22;
+        --contrib-1: #0e4429;
+        --contrib-2: #006d32;
+        --contrib-3: #26a641;
+        --contrib-4: #39d353;
+        --contrib-outline: rgba(255, 255, 255, 0.06);
       }
 
       html,
@@ -44,6 +104,7 @@
         font-size: 16px;
         line-height: 1.5;
         -webkit-font-smoothing: antialiased;
+        transition: background-color 0.2s ease, color 0.2s ease;
       }
 
       .page {
@@ -77,6 +138,46 @@
       .repo-path strong {
         color: var(--fg);
         font-weight: 600;
+      }
+
+      .theme-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 11px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: var(--bg);
+        color: var(--fg);
+        font-family: var(--sans);
+        font-size: 12.5px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+      }
+
+      .theme-toggle:hover {
+        background: var(--hover-surface);
+        border-color: var(--border-hover);
+      }
+
+      .theme-toggle svg {
+        width: 14px;
+        height: 14px;
+        fill: currentColor;
+        flex-shrink: 0;
+      }
+
+      .theme-toggle .icon-sun {
+        display: none;
+      }
+
+      [data-theme="dark"] .theme-toggle .icon-moon {
+        display: none;
+      }
+
+      [data-theme="dark"] .theme-toggle .icon-sun {
+        display: inline-block;
       }
 
       .card {
@@ -137,7 +238,7 @@
 
       .view-tab:hover {
         color: var(--fg);
-        background: #f3f4f6;
+        background: var(--hover-surface);
       }
 
       .view-tab[aria-selected="true"] {
@@ -263,8 +364,8 @@
       }
 
       .skill-card:hover {
-        border-color: #afb8c1;
-        box-shadow: 0 2px 8px rgba(31, 35, 40, 0.06);
+        border-color: var(--border-hover);
+        box-shadow: 0 2px 8px rgba(31, 35, 40, 0.08);
       }
 
       .skills-grid.js-scroll-animate .skill-card {
@@ -359,7 +460,7 @@
       .skill-track {
         width: 100%;
         height: 8px;
-        background: #e1e6ec;
+        background: var(--track-bg);
         border-radius: 999px;
         overflow: hidden;
       }
@@ -549,8 +650,8 @@
       }
 
       .gh-streak-item--active {
-        border-color: #1f883d;
-        background: #f0fdf4;
+        border-color: var(--streak-active-border);
+        background: var(--streak-active-bg);
       }
 
       .gh-streak-ring {
@@ -560,12 +661,12 @@
         width: 44px;
         height: 44px;
         border-radius: 999px;
-        border: 3px solid #1f883d;
+        border: 3px solid var(--streak-active-border);
         font-family: var(--mono);
         font-size: 15px;
         font-weight: 700;
-        color: #1a7f37;
-        background: #ffffff;
+        color: var(--streak-active-fg);
+        background: var(--bg);
         margin-bottom: 4px;
       }
 
@@ -596,7 +697,7 @@
         height: 8px;
         border-radius: 999px;
         overflow: hidden;
-        background: #e1e6ec;
+        background: var(--track-bg);
         margin-bottom: 8px;
       }
 
@@ -719,31 +820,31 @@
         width: 11px;
         height: 11px;
         border-radius: 2px;
-        background-color: #ebedf0;
-        outline: 1px solid rgba(27, 31, 35, 0.06);
+        background-color: var(--contrib-0);
+        outline: 1px solid var(--contrib-outline);
         outline-offset: -1px;
         cursor: pointer;
       }
 
       .contrib-cell[data-level="1"] {
-        background-color: #9be9a8;
+        background-color: var(--contrib-1);
       }
 
       .contrib-cell[data-level="2"] {
-        background-color: #40c463;
+        background-color: var(--contrib-2);
       }
 
       .contrib-cell[data-level="3"] {
-        background-color: #30a14e;
+        background-color: var(--contrib-3);
       }
 
       .contrib-cell[data-level="4"] {
-        background-color: #216e39;
+        background-color: var(--contrib-4);
       }
 
       .contrib-cell:hover,
       .contrib-cell:focus-visible {
-        outline: 1.5px solid #1f2328;
+        outline: 1.5px solid var(--fg);
         outline-offset: 0;
       }
 
@@ -768,8 +869,28 @@
         width: 10px;
         height: 10px;
         border-radius: 2px;
-        outline: 1px solid rgba(27, 31, 35, 0.06);
+        outline: 1px solid var(--contrib-outline);
         outline-offset: -1px;
+      }
+
+      .contrib-legend-box[data-level="0"] {
+        background-color: var(--contrib-0);
+      }
+
+      .contrib-legend-box[data-level="1"] {
+        background-color: var(--contrib-1);
+      }
+
+      .contrib-legend-box[data-level="2"] {
+        background-color: var(--contrib-2);
+      }
+
+      .contrib-legend-box[data-level="3"] {
+        background-color: var(--contrib-3);
+      }
+
+      .contrib-legend-box[data-level="4"] {
+        background-color: var(--contrib-4);
       }
 
       @media (max-width: 700px) {
@@ -821,13 +942,122 @@
 
       .project-filter-btn:hover {
         color: var(--fg);
-        background: #f3f4f6;
+        background: var(--hover-surface);
       }
 
       .project-filter-btn[aria-pressed="true"] {
         color: var(--fg);
         background: var(--canvas);
         font-weight: 600;
+      }
+
+      .projects-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+
+      .project-search-wrap {
+        position: relative;
+        flex: 1 1 260px;
+        display: flex;
+        align-items: center;
+      }
+
+      .project-search-icon {
+        position: absolute;
+        left: 10px;
+        width: 14px;
+        height: 14px;
+        fill: var(--fg-muted);
+        pointer-events: none;
+      }
+
+      .project-search-input {
+        width: 100%;
+        padding: 6px 32px 6px 32px;
+        font-family: var(--sans);
+        font-size: 13px;
+        color: var(--fg);
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        outline: none;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .project-search-input::placeholder {
+        color: var(--fg-muted);
+      }
+
+      .project-search-input:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 2px rgba(9, 105, 218, 0.18);
+      }
+
+      [data-theme="dark"] .project-search-input:focus {
+        box-shadow: 0 0 0 2px rgba(47, 129, 247, 0.25);
+      }
+
+      .project-search-clear {
+        position: absolute;
+        right: 6px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 22px;
+        height: 22px;
+        padding: 0;
+        border: 0;
+        border-radius: 4px;
+        background: transparent;
+        color: var(--fg-muted);
+        font-size: 16px;
+        line-height: 1;
+        cursor: pointer;
+      }
+
+      .project-search-clear:hover {
+        color: var(--fg);
+        background: var(--hover-surface);
+      }
+
+      .project-search-count {
+        font-size: 12px;
+        color: var(--fg-muted);
+        white-space: nowrap;
+      }
+
+      .projects-empty {
+        padding: 24px 16px;
+        text-align: center;
+        background: var(--canvas);
+        border: 1px dashed var(--border);
+        border-radius: 6px;
+        color: var(--fg-muted);
+        font-size: 13.5px;
+        margin-bottom: 8px;
+      }
+
+      .projects-empty-reset {
+        margin-top: 10px;
+        padding: 4px 12px;
+        font-family: var(--sans);
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--fg);
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 5px;
+        cursor: pointer;
+      }
+
+      .projects-empty-reset:hover {
+        background: var(--hover-surface);
+        border-color: var(--border-hover);
       }
 
       .projects-grid {
@@ -850,8 +1080,8 @@
       }
 
       .project-card:hover {
-        border-color: #afb8c1;
-        background: #ffffff;
+        border-color: var(--border-hover);
+        background: var(--bg);
       }
 
       .project-card-top {
@@ -896,15 +1126,15 @@
       }
 
       .project-kind--mobile {
-        color: #0550ae;
-        border-color: #b6e3ff;
-        background: #ddf4ff;
+        color: var(--kind-mobile-fg);
+        border-color: var(--kind-mobile-border);
+        background: var(--kind-mobile-bg);
       }
 
       .project-kind--web {
-        color: #1a7f37;
-        border-color: #aceebb;
-        background: #dafbe1;
+        color: var(--kind-web-fg);
+        border-color: var(--kind-web-border);
+        background: var(--kind-web-bg);
       }
 
       .project-desc {
@@ -970,8 +1200,8 @@
       }
 
       .project-action:hover {
-        background: #f3f4f6;
-        border-color: #afb8c1;
+        background: var(--hover-surface);
+        border-color: var(--border-hover);
       }
 
       .project-action--primary {
@@ -1003,6 +1233,26 @@
           </svg>
           <span>IsmayilOfficial / <strong>ismayiltahmazov</strong></span>
         </div>
+
+        <button
+          id="theme-toggle"
+          class="theme-toggle"
+          type="button"
+          aria-label="Switch to dark mode"
+          aria-pressed="false"
+        >
+          <svg class="icon-moon" aria-hidden="true" viewBox="0 0 16 16">
+            <path
+              d="M9.598 1.591a.749.749 0 0 1 .785-.175 7.001 7.001 0 1 1-8.967 8.967.75.75 0 0 1 .961-.96 5.5 5.5 0 0 0 7.046-7.046.75.75 0 0 1 .175-.786Zm1.616 1.945a7 7 0 0 1-7.678 7.678 5.499 5.499 0 1 0 7.678-7.678Z"
+            ></path>
+          </svg>
+          <svg class="icon-sun" aria-hidden="true" viewBox="0 0 16 16">
+            <path
+              d="M8 12a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm0-1.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm5.657-8.157a.75.75 0 0 1 0 1.061l-1.061 1.06a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734l1.06-1.06a.75.75 0 0 1 1.06 0Zm-9.193 9.193a.75.75 0 0 1 0 1.06l-1.06 1.061a.75.75 0 1 1-1.061-1.06l1.06-1.061a.75.75 0 0 1 1.061 0ZM8 0a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0V.75A.75.75 0 0 1 8 0ZM3 8a.75.75 0 0 1-.75.75H.75a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 3 8Zm13 0a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 16 8Zm-8 5a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0v-1.5A.75.75 0 0 1 8 13Zm3.536-1.464a.75.75 0 0 1 1.06 0l1.061 1.06a.75.75 0 0 1-1.06 1.061l-1.061-1.06a.75.75 0 0 1 0-1.061ZM2.343 2.343a.75.75 0 0 1 1.061 0l1.06 1.061a.75.75 0 0 1-.018 1.042.75.75 0 0 1-1.042.018l-1.06-1.06a.75.75 0 0 1 0-1.06Z"
+            ></path>
+          </svg>
+          <span id="theme-toggle-label">Dark</span>
+        </button>
       </header>
 
       <section class="card" aria-label="README.md">
@@ -1276,6 +1526,35 @@
                   Web
                 </button>
               </div>
+            </div>
+
+            <div class="projects-toolbar">
+              <div class="project-search-wrap">
+                <svg class="project-search-icon" aria-hidden="true" viewBox="0 0 16 16">
+                  <path
+                    d="M10.68 11.74a6 6 0 0 1-7.922-8.982 6 6 0 0 1 8.982 7.922l3.04 3.04a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215ZM11.5 7a4.499 4.499 0 1 0-8.997 0A4.499 4.499 0 0 0 11.5 7Z"
+                  ></path>
+                </svg>
+                <input
+                  id="project-search"
+                  class="project-search-input"
+                  type="search"
+                  placeholder="Find a project by title or technology (e.g. Swift, Flutter, TypeScript)..."
+                  aria-label="Filter projects by title or technology"
+                  autocomplete="off"
+                />
+                <button
+                  id="project-search-clear"
+                  class="project-search-clear hidden"
+                  type="button"
+                  aria-label="Clear search"
+                >
+                  &times;
+                </button>
+              </div>
+              <span id="project-search-count" class="project-search-count" aria-live="polite">
+                6 projects
+              </span>
             </div>
 
             <div class="projects-grid" id="projects-grid">
@@ -1605,6 +1884,13 @@
                 </div>
               </article>
             </div>
+
+            <div id="projects-empty" class="projects-empty hidden" role="status">
+              <div>No projects match your current filter.</div>
+              <button id="projects-empty-reset" class="projects-empty-reset" type="button">
+                Reset filters
+              </button>
+            </div>
           </section>
 
           <section aria-labelledby="github-stats-heading">
@@ -1707,11 +1993,11 @@
                 <span id="contrib-updated">Live data from github.com/IsmayilOfficial</span>
                 <span class="contrib-legend" aria-label="Contribution intensity legend">
                   <span>Less</span>
-                  <span class="contrib-legend-box" style="background-color: #ebedf0"></span>
-                  <span class="contrib-legend-box" style="background-color: #9be9a8"></span>
-                  <span class="contrib-legend-box" style="background-color: #40c463"></span>
-                  <span class="contrib-legend-box" style="background-color: #30a14e"></span>
-                  <span class="contrib-legend-box" style="background-color: #216e39"></span>
+                  <span class="contrib-legend-box" data-level="0"></span>
+                  <span class="contrib-legend-box" data-level="1"></span>
+                  <span class="contrib-legend-box" data-level="2"></span>
+                  <span class="contrib-legend-box" data-level="3"></span>
+                  <span class="contrib-legend-box" data-level="4"></span>
                   <span>More</span>
                 </span>
               </div>
@@ -1976,18 +2262,89 @@
 
         const filterButtons = document.querySelectorAll('.project-filter-btn');
         const projectCards = document.querySelectorAll('#projects-grid .project-card');
+        const projectSearchInput = document.getElementById('project-search');
+        const projectSearchClear = document.getElementById('project-search-clear');
+        const projectSearchCount = document.getElementById('project-search-count');
+        const projectsEmpty = document.getElementById('projects-empty');
+        const projectsEmptyReset = document.getElementById('projects-empty-reset');
+        let activeCategory = 'all';
+
+        function applyProjectFilters() {
+          const query = (projectSearchInput ? projectSearchInput.value : '').trim().toLowerCase();
+          let visibleCount = 0;
+
+          if (projectSearchClear) {
+            projectSearchClear.classList.toggle('hidden', query.length === 0);
+          }
+
+          projectCards.forEach((card) => {
+            const matchesCategory =
+              activeCategory === 'all' || card.dataset.category === activeCategory;
+            const titleText = (
+              card.querySelector('.project-title-link')?.textContent || ''
+            ).toLowerCase();
+            const techText = Array.from(card.querySelectorAll('.tech-badge'))
+              .map((el) => el.textContent.trim().toLowerCase())
+              .join(' ');
+            const matchesSearch =
+              query.length === 0 || titleText.includes(query) || techText.includes(query);
+
+            const isVisible = matchesCategory && matchesSearch;
+            card.classList.toggle('hidden', !isVisible);
+            if (isVisible) visibleCount += 1;
+          });
+
+          if (projectSearchCount) {
+            if (visibleCount === projectCards.length && query.length === 0 && activeCategory === 'all') {
+              projectSearchCount.textContent = `${projectCards.length} projects`;
+            } else {
+              projectSearchCount.textContent = `${visibleCount} of ${projectCards.length} shown`;
+            }
+          }
+
+          if (projectsEmpty) {
+            projectsEmpty.classList.toggle('hidden', visibleCount > 0);
+          }
+        }
+
         filterButtons.forEach((btn) => {
           btn.addEventListener('click', () => {
-            const filter = btn.dataset.filter || 'all';
+            activeCategory = btn.dataset.filter || 'all';
             filterButtons.forEach((b) => {
               b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
             });
-            projectCards.forEach((card) => {
-              const match = filter === 'all' || card.dataset.category === filter;
-              card.classList.toggle('hidden', !match);
-            });
+            applyProjectFilters();
           });
         });
+
+        if (projectSearchInput) {
+          projectSearchInput.addEventListener('input', applyProjectFilters);
+          projectSearchInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && projectSearchInput.value) {
+              projectSearchInput.value = '';
+              applyProjectFilters();
+            }
+          });
+        }
+
+        if (projectSearchClear && projectSearchInput) {
+          projectSearchClear.addEventListener('click', () => {
+            projectSearchInput.value = '';
+            projectSearchInput.focus();
+            applyProjectFilters();
+          });
+        }
+
+        if (projectsEmptyReset) {
+          projectsEmptyReset.addEventListener('click', () => {
+            activeCategory = 'all';
+            if (projectSearchInput) projectSearchInput.value = '';
+            filterButtons.forEach((b) => {
+              b.setAttribute('aria-pressed', b.dataset.filter === 'all' ? 'true' : 'false');
+            });
+            applyProjectFilters();
+          });
+        }
 
         const skillsGrid = document.querySelector('.skills-grid');
         const skillCards = document.querySelectorAll('.skills-grid .skill-card');
@@ -2012,6 +2369,41 @@
           );
 
           skillCards.forEach((card) => observer.observe(card));
+        }
+
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeToggleLabel = document.getElementById('theme-toggle-label');
+
+        function syncThemeButton() {
+          const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+          if (themeToggleBtn) {
+            themeToggleBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+            themeToggleBtn.setAttribute(
+              'aria-label',
+              isDark ? 'Switch to light mode' : 'Switch to dark mode'
+            );
+          }
+          if (themeToggleLabel) {
+            themeToggleLabel.textContent = isDark ? 'Light' : 'Dark';
+          }
+        }
+
+        syncThemeButton();
+
+        if (themeToggleBtn) {
+          themeToggleBtn.addEventListener('click', () => {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            const nextTheme = isDark ? 'light' : 'dark';
+            if (nextTheme === 'dark') {
+              document.documentElement.setAttribute('data-theme', 'dark');
+            } else {
+              document.documentElement.removeAttribute('data-theme');
+            }
+            try {
+              localStorage.setItem('theme', nextTheme);
+            } catch {}
+            syncThemeButton();
+          });
         }
       })();
     </script>
